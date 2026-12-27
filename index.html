@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Machine Learning pour les données de santé</title>
+<meta name="claude:search" content="Atelier en ligne et gratuit pour apprendre le machine learning en français avec Python et scikit-learn, sur des données de santé fictives. Livre en ligne de quatorze chapitres avec sommaire à gauche, code exécutable dans la page, quiz, exercices corrigés et tuteur IA. Ressemble à un cours interactif ou à un notebook Jupyter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+.outils input::placeholder{color:#d6e6fa}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1d21);--side:light-dark(#fafafa,#232429);--ink:light-dark(#333,#e4e4e7);--muted:light-dark(#6b6b6b,#a1a1aa);--lien:light-dark(#1d5aa0,#7ab3ff);--code:light-dark(#f7f7f7,#2a2b31);--line:light-dark(#e5e5e5,#3a3b42);--panel:var(--bg);--soft:light-dark(#f1f3f6,#2a2b31);--acc:#2a6fc0;--acc2:light-dark(#1d5aa0,#7ab3ff);--ok:light-dark(#1b7f4b,#5fd39a);--band:#13235b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Source Sans 3","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;color:var(--ink)}
+code,pre,.CodeMirror{font-family:"Source Code Pro",Consolas,monospace}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:var(--lien)}
+button{font:500 14px "Source Sans 3",Arial,sans-serif;min-height:34px;padding:0 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lien);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.side{position:fixed;inset:0 auto 0 0;width:300px;background:var(--side);border-right:1px solid var(--line);overflow-y:auto;z-index:20;transition:transform .2s}
+.side .tl{display:flex;flex-direction:column;justify-content:center;height:120px;box-sizing:border-box;padding:0 20px;font-size:23px;font-weight:700;line-height:1.2;color:#fff;background:#8f2d2d;text-decoration:none;border-bottom:3px solid #f5c02e}
+.side ul{list-style:none;margin:0;padding:8px 0 30px}
+.side li.partie{margin:14px 12px 4px;padding:6px 8px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#8f2d2d;border-bottom:1px solid var(--line)}
+.side li.chap{display:flex;align-items:flex-start}.side li.chap a{flex:1;padding-left:4px}.side .fl{flex:none;width:22px;margin-left:6px;padding-top:6px;text-align:center;color:var(--muted);cursor:pointer;font-size:16px;user-select:none}.side .fl:hover{color:var(--ink)}
+.side li a{display:block;padding:6px 20px;color:var(--ink);text-decoration:none;font-size:15.5px;line-height:1.4}
+.side li a:hover{background:light-dark(#f0f0f0,#2c2d33)}
+.side li.sec a{padding-left:42px;color:var(--muted);font-size:15px}
+.side li a.on{color:var(--lien)}
+.side li a b{font-weight:700;margin-right:6px}
+.side .f{color:var(--ok);margin-left:6px;font-size:12px}
+.side .prog{padding:0 20px 24px;color:var(--muted);font-size:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}.bar span{display:block;height:100%;background:var(--ok);width:0}
+.page{margin-left:300px;transition:margin .2s}
+body.ferme .side{transform:translateX(-100%)}body.ferme .page{margin-left:0}
+.outils{position:sticky;top:0;z-index:10;background:#8f2d2d;color:#fff;border-bottom:3px solid #f5c02e;box-shadow:0 1px 6px #0002;display:flex;align-items:center;gap:6px;padding:0 16px;flex-wrap:nowrap;height:120px;box-sizing:border-box;overflow:hidden}
+.outils button{border:0;background:none;min-height:40px;min-width:40px;color:#e8f1fc;font-size:17px}
+.outils button:hover{color:#fff}#bMenu{display:inline-flex;align-items:center;white-space:nowrap;flex:none}
+.outils .marque{font-weight:700;font-size:27px;color:#fff;margin:0 10px 0 4px;white-space:nowrap}.outils .marque i{color:#7cc4ff;font-style:normal}.outils .marque em{color:#f5c02e;font-style:normal}
+.outils .logo{width:40px;height:40px;border-radius:50%;background:#fff;flex:none}
+.outils .apak{color:#f6dcdc;font-size:15px;font-weight:600;padding-left:12px;margin-right:12px;border-left:1px solid #ffffff66;white-space:nowrap}
+.outils input{font:16px "Source Sans 3",sans-serif;padding:6px 10px;border:1px solid #ffffff55;border-radius:4px;background:#ffffff1f;color:#fff;width:220px}
+.etat{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#fbe9e9;white-space:nowrap}
+.etat i{width:9px;height:9px;border-radius:50%;background:#f0a020;display:inline-block}
+.etat.pret i{background:#5fe39a}.etat.ko i{background:#ff9a8a}
+.fleche{position:fixed;top:50%;transform:translateY(-50%);font-size:44px;color:light-dark(#bbb,#666);text-decoration:none;padding:10px 14px;z-index:5}
+.fleche:hover{color:var(--ink)}#prec{left:310px}#suiv{right:14px}
+body.ferme #prec{left:10px}
+.resultats{max-width:780px;margin:0 auto;padding:0 20px}
+.resultats a{display:block;padding:6px 0}
+@media(max-width:1100px){.side{width:250px}.page{margin-left:250px}#prec{left:258px}}
+@media(max-width:820px){.side{width:210px}.page{margin-left:210px}.side li a{font-size:14px;padding:5px 12px}.side li.sec a{padding-left:28px;font-size:13.5px}.side .tl{padding:12px}#prec,#suiv{display:none}main{padding:24px 18px 60px}.outils .apak,#aMoins,#aPlus,#etatTxt{display:none}.outils input{width:140px}.outils button span{display:none}}
+@media(max-width:500px){.side{transform:translateX(-100%)}.page{margin-left:0}body.ouvert .side{transform:none;box-shadow:0 0 30px #0003}#prec{left:4px}.fleche{display:none}}
+</style>
+<aside class="side" id="toc" aria-label="Sommaire"><a class="tl" href="#accueil"><span><span style="color:#f5c02e">Atelier</span> ML santé</span><span style="display:block;font-size:15px;font-weight:600;color:#f6dcdc;margin-top:6px">Apak Science</span></a><ul id="side"></ul><div class="prog"><span id="progTxt"></span><div class="bar"><span id="progBar"></span></div></div><div style="border-top:1px solid var(--line);padding:14px 20px;color:#c62828;font-size:15px;font-weight:700">Amèvi Patrice Alowou</div></aside>
+<div class="page">
+<div class="outils">
+ <button id="bMenu" title="Afficher ou masquer le sommaire" aria-label="Sommaire"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2"/></svg><span style="font-size:15px;margin-left:8px">Sommaire</span></button>
+ <span class="marque"><em>Atelier</em> <i>ML</i> Santé</span><span class="apak">Apak Science</span>
+ <input id="cherche" type="search" placeholder="Rechercher dans le livre" aria-label="Rechercher">
+ <button id="aMoins" title="Réduire le texte">A−</button><button id="aPlus" title="Agrandir le texte" style="font-size:20px">A+</button>
+ <button id="bTuteur" class="ia" title="Poser une question au tuteur IA">Tuteur IA</button>
+ <span class="etat" id="etat"><i></i><span id="etatTxt">Chargement de Python…</span></span>
+</div>
+<div class="resultats" id="resultats" hidden></div>
+<div id="panneauIA" hidden><div class="pt"><b>Tuteur IA</b><button id="fermerIA" aria-label="Fermer">×</button></div><p class="pi">Pose ta question sur le chapitre que tu lis. Le tuteur explique, il ne fait pas les exercices à ta place.</p><textarea id="questionIA" rows="3" placeholder="Par exemple, pourquoi standardiser avant les k voisins ?"></textarea><button id="envoyerIA" class="ia">Envoyer</button><div id="reponseIA" class="verdict"></div></div>
+
+<style>
+.tdm{padding-left:0;list-style:none;font-size:18px}.tdm li{padding:6px 0;border-bottom:1px solid var(--line)}.tdm a{text-decoration:none}.tdm b{display:inline-block;min-width:2.2em;color:var(--muted)}
+main{max-width:820px;margin:0 auto;padding:40px 28px 80px}
+.ch{display:none}.ch.on{display:block}
+.num{display:none}
+h1.livre{font-size:clamp(30px,4.5vw,42px);margin:30px 0 26px}
+.auteurs{font-style:italic;margin:0 0 18px;font-size:18px}
+.ch>h2{font-size:clamp(28px,4vw,36px);margin:20px 0 10px}
+h2.pref{margin-top:50px}
+.but{color:var(--muted);margin:0 0 20px;font-style:italic}
+.ch h3{font-size:24px;margin:40px 0 12px}
+.ch p{margin:12px 0}
+.ch p code,.ch li code,.ch td code{background:var(--code);padding:1px 5px;border-radius:3px;font-size:.9em}
+.note{background:light-dark(#f1f6fd,#1c2433);border-left:4px solid var(--acc);padding:12px 16px;margin:18px 0}
+.note strong{color:var(--ink)}
+.note.lecture{background:light-dark(#f2f8f3,#1b2a20);border-left-color:#1b8a4b}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink)}
+.suiv{display:flex;justify-content:space-between;gap:12px;margin-top:50px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.suiv button{min-height:44px;border:0;color:var(--lien);font-size:16px;background:none}
+footer{max-width:820px;margin:0 auto;padding:20px 28px 40px;color:#c62828;font-size:14px;border-top:1px solid var(--line);text-decoration:underline;text-decoration-color:#c62828;text-underline-offset:4px;text-decoration-thickness:1.5px}
+@media(max-width:600px){main{padding:24px 16px 60px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0}}
+</style>
+<style>
+.bloc{background:var(--code);border-radius:4px;margin:16px 0;overflow:hidden}
+.bloc .tete{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px 4px 14px;font-size:13.5px;color:var(--muted);flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.bloc .tete div{display:flex;gap:6px;flex-wrap:wrap}
+.bloc .tete button{min-height:36px;padding:0 12px;font-size:14px}
+.bloc .tete button{color:#fff;border:0;font-weight:600}
+.bloc .tete button[data-a=run]{background:#1b8a4b}
+.bloc .tete button[data-a=verifier]{background:#1d5aa0}
+.bloc .tete button[data-a=indice]{background:#d98a00}
+.bloc .tete button[data-a=solution]{background:#7b3fb0}
+.bloc .tete button[data-a=reset]{background:#c62828}
+.bloc .tete button[data-a=copier]{background:#111}
+.bloc .tete button:hover{filter:brightness(1.12)}
+
+textarea.simple{display:block;width:100%;border:0;padding:10px 14px;font:14.5px/1.5 "Source Code Pro",monospace;background:var(--code);color:var(--ink);resize:vertical}
+.CodeMirror{height:auto;font-size:14.5px;background:var(--code);color:var(--ink)}
+.CodeMirror-scroll{max-height:420px}
+.CodeMirror-gutters{background:var(--code);border-right:0}
+.CodeMirror-cursor{border-left-color:var(--ink)}
+.cm-s-default .cm-keyword{color:light-dark(#a3135a,#ff7ab0)}
+.cm-s-default .cm-string{color:light-dark(#0f7a4a,#6fe0ad)}
+.cm-s-default .cm-number{color:light-dark(#1b4fd8,#8fb0ff)}
+.cm-s-default .cm-comment{color:light-dark(#7a8199,#7d8bb3);font-style:italic}
+.cm-s-default .cm-builtin,.cm-s-default .cm-atom{color:light-dark(#8a4b00,#f2b866)}
+.cm-s-default .cm-operator,.cm-s-default .cm-arg-is{color:light-dark(#a3135a,#ff7ab0)}
+.cm-s-default .cm-variable{color:inherit}
+.sortie{margin:0;padding:12px 14px;border-top:1px solid var(--line);font:13.5px/1.55 "Source Code Pro",monospace;white-space:pre;background:var(--bg);max-height:360px;overflow:auto}
+.sortie:empty{display:none}
+.sortie .err{color:var(--acc)}
+.sortie .info{color:var(--muted);font-family:"Source Sans 3",sans-serif;white-space:normal}
+.sortie canvas{max-width:100%;height:auto;display:block;margin:6px 0;background:#fff;border-radius:6px}
+.ex{border:1px solid light-dark(#b9d3f1,#2c3f5c);background:var(--bg)}
+.ex .enonce{padding:14px 16px 4px}
+.ex .enonce h4{margin:0 0 6px;font:700 17px "Source Sans 3",sans-serif}
+.ex .enonce h4 span{color:var(--acc2)}
+.ex .fait{color:var(--ok);font-weight:700}
+.verdict{padding:10px 16px;border-top:1px solid var(--line);font-size:15px}
+.verdict:empty{display:none}
+.verdict pre{white-space:pre;overflow-x:auto}
+.verdict .expl2{color:var(--muted);margin:6px 0 0}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--acc2)}
+.qcm{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.qcm .q{margin:0 0 10px;font-weight:700}
+.qcm .rep{display:flex;flex-direction:column;gap:8px}
+.qcm .rep button{text-align:left;min-height:44px}
+.qcm .rep button.bon{border-color:var(--ok);color:var(--ok);font-weight:700}
+.qcm .rep button.mauvais{border-color:var(--acc);color:var(--acc)}
+.qcm .expl{margin:10px 0 0;color:var(--muted)}
+.ia{display:none!important}body.ia-on .ia{display:inline-block!important}
+button.ia,.outils button.ia{background:#0f766e!important;color:#fff!important;border-color:#0f766e!important}
+.verdict.iarep{color:#0f4f4a;background:#effaf8;white-space:pre-wrap}
+#panneauIA{position:fixed;right:18px;top:140px;width:min(380px,90vw);background:#fff;border:2px solid #0f766e;border-radius:8px;box-shadow:0 10px 30px #0003;z-index:60;padding:12px 14px}
+#panneauIA .pt{display:flex;justify-content:space-between;align-items:center;color:#0f766e;font-size:17px}
+#panneauIA .pt button{background:none;border:0;font-size:22px;cursor:pointer}
+#panneauIA .pi{font-size:14px;color:var(--muted);margin:6px 0}
+#panneauIA textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:6px;border:1px solid var(--line);border-radius:4px}
+#panneauIA #envoyerIA{margin:8px 0;padding:6px 14px;border-radius:4px;cursor:pointer}
+#panneauIA .verdict{max-height:45vh;overflow:auto;border-top:0;padding:8px 4px}
+.sortie img{max-width:100%}
+</style>
+<main>
+ <div id="chapitres">
+
+<!-- ===== Chapitre 0 ===== -->
+<section class="ch" id="accueil" data-titre="Préface">
+<h1 class="livre">Atelier Machine Learning pour les données de santé</h1>
+<p class="auteurs">Amèvi Patrice Alowou</p>
+<p class="auteurs">2026-12-27</p>
+<h2 class="pref">Préface</h2>
+<p>Cet atelier est un livre en ligne pour apprendre le machine learning en français, sur des données de santé, avec Python et scikit-learn. Le code s'écrit et s'exécute dans la page, sans rien installer. Chaque chapitre explique une méthode, l'applique à une question de santé et commente les résultats obtenus.</p>
+<p>Il a été écrit avec un regard d'économiste de la santé. On y apprend à bien prédire, mais aussi à ne pas confondre prédiction et causalité, à se méfier des scores flatteurs et à vérifier qu'un modèle ne traite pas un groupe de population moins bien qu'un autre.</p>
+<h3>À qui s'adresse l'atelier</h3>
+<p>Aux étudiants et professionnels de santé publique, d'économie de la santé et de biostatistique qui connaissent les bases de la statistique et veulent passer au machine learning. Une première pratique de Python ou de R aide, sans être obligatoire, car le premier chapitre rappelle l'essentiel.</p>
+<h3>Comment utiliser ce livre</h3>
+<p>Les blocs de code sur fond gris se modifient. « Exécuter » envoie le code à Python, et le résultat s'affiche dessous. Tous les blocs partagent la même session, comme un notebook Jupyter. Le premier chargement de Python et de scikit-learn prend souvent 20 à 60 secondes, l'indicateur en haut de page passe alors à « Python est prêt ». En attendant, les résultats affichés sous chaque bloc ont été calculés à l'avance, et les valeurs obtenues en direct peuvent différer légèrement selon la version de scikit-learn.</p>
+<p>Les exercices se reconnaissent à leur bordure bleue. Tu proposes ton code, tu ranges ta réponse dans un objet nommé <code>resultat</code>, puis « Vérifier » la compare à la solution et indique ce qui ne va pas. Un indice et la solution, avec son explication, restent disponibles, et l'annexe rassemble toutes les solutions.</p>
+<h3>Le tuteur IA</h3>
+<p>Quand l'atelier est ouvert dans Claude, un tuteur IA t'accompagne. Le bouton « Aide de l'IA » d'un exercice lit ta tentative et te donne un indice adapté, sans te livrer la solution. Après une erreur, « Expliquer l'erreur » traduit le message de Python en français. Le bouton « Tuteur IA » en haut de page répond à tes questions sur le chapitre en cours. Ces boutons utilisent ton propre compte Claude et n'apparaissent pas quand l'atelier est ouvert ailleurs.</p>
+<h3>Organisation</h3>
+<p>Le livre compte deux parties. La première, chapitres 1 à 6, pose la méthode commune à tous les modèles, de la préparation des données aux pipelines en passant par la validation croisée et les métriques. La seconde, chapitres 7 à 14, consacre un chapitre à chaque famille de modèles, chacun construit comme un mini article autour d'une question de santé, avec ses propres données fictives, ses résultats commentés et une discussion de ses limites.</p>
+<div class="bloc" data-id="m0a"><div class="tete">Essaie tout de suite</div><textarea class="code">print("Bienvenue dans l'atelier")
+2 + 3</textarea></div>
+<h3>Pour aller plus loin</h3>
+<p>Le livre <em>An Introduction to Statistical Learning</em>, de James, Witten, Hastie et Tibshirani, existe en version Python, gratuite en ligne (statlearning.com). La documentation de scikit-learn (scikit-learn.org) contient un guide d'utilisation détaillé et de nombreux exemples.</p>
+</section>
+
+<!-- ===== Chapitre 1 ===== -->
+<section class="ch" id="ch1" data-titre="Premiers pas">
+<div class="num">Chapitre 1</div>
+<h2>Premiers pas avec Python et pandas</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Exécuter du Python dans la page, manipuler une base de données avec pandas et faire connaissance avec la base <code>patients</code>, qui servira dans la première partie de l'atelier.</p>
+<h3>Python dans la page</h3>
+<p>Chaque bloc gris contient du code Python que tu peux modifier puis exécuter. Le résultat s'affiche juste en dessous. Tous les blocs partagent la même session, comme un notebook Jupyter. Une variable créée au chapitre 1 existe encore au chapitre 8, tant que la page n'est pas rechargée. Quand la dernière ligne d'un bloc est une expression, sa valeur s'affiche automatiquement.</p>
+<div class="bloc" data-id="m1a"><div class="tete">Calculer et afficher</div><textarea class="code"># Une ligne qui commence par # est un commentaire
+poids = 72          # en kilos
+taille = 1.78       # en mètres
+imc = poids / taille ** 2
+print("IMC =", round(imc, 1))
+imc &gt;= 25           # la dernière ligne s'affiche seule, ici False</textarea></div>
+<h3>Les bibliothèques du machine learning</h3>
+<p>Python seul ne fait pas d'analyse de données. Quatre bibliothèques s'en chargent. <code>numpy</code> calcule sur des tableaux de nombres, <code>pandas</code> manipule des tables comme une base Stata ou un data frame R, <code>matplotlib</code> dessine des graphiques et <code>scikit-learn</code>, importé sous le nom <code>sklearn</code>, fournit les modèles de machine learning. Elles sont déjà chargées dans la page.</p>
+<div class="bloc" data-id="m1b"><div class="tete">Importer les bibliothèques</div><textarea class="code">import numpy as np                # calcul numérique
+import pandas as pd               # tables de données
+import matplotlib.pyplot as plt   # graphiques
+import sklearn                    # machine learning
+print("scikit-learn version", sklearn.__version__)</textarea></div>
+<h3>La base patients</h3>
+<p>La base <code>patients</code> contient 2 000 adultes fictifs. Pour chacun, on connaît l'âge, le revenu mensuel en FCFA, l'assurance maladie, la distance au centre de santé, une maladie chronique, le sexe, la région et une variable à prédire, <code>renonce</code>, qui vaut 1 si la personne a renoncé à des soins dans l'année. Elle a été créée par tirage au hasard avec le code ci-dessous, exécuté au chargement de la page.</p>
+<div class="bloc" data-id="m1setup" data-init="1"><div class="tete">Création de la base patients (déjà exécuté au chargement)</div><textarea class="code">rng = np.random.default_rng(2027)          # générateur aléatoire, graine fixée pour la reproductibilité
+n = 2000
+age = rng.integers(18, 86, n)
+revenu = np.round(np.exp(rng.normal(np.log(95000), 0.6, n)))
+assure = rng.binomial(1, 0.32, n)
+distance = np.round(rng.exponential(7, n), 1)
+chronique = rng.binomial(1, 0.22, n)
+z = (-0.9 - 0.9 * assure + 0.06 * distance - 0.35 * np.log(revenu / 95000)
+     + 0.5 * chronique + 0.006 * (age - 50))
+patients = pd.DataFrame({
+    "age": age, "revenu": revenu, "assure": assure, "distance_km": distance,
+    "chronique": chronique, "sexe": rng.choice(["F", "H"], n),
+    "region": rng.choice(["Maritime", "Plateaux", "Centrale", "Kara", "Savanes", "Lomé"], n),
+    "renonce": rng.binomial(1, 1 / (1 + np.exp(-z)))
+})
+patients.loc[rng.choice(n, 80, replace=False), "revenu"] = np.nan   # 80 revenus manquants
+patients.shape</textarea></div>
+<h3>Explorer une table avec pandas</h3>
+<p>Quatre réflexes suffisent pour faire connaissance avec une base. <code>head()</code> montre les premières lignes, <code>info()</code> les types et les valeurs manquantes, <code>describe()</code> les statistiques de chaque variable numérique et <code>value_counts()</code> les effectifs d'une variable qualitative.</p>
+<div class="bloc" data-id="m1c"><div class="tete">head(), info(), describe()</div><textarea class="code">print(patients.head())
+patients.info()</textarea></div>
+<div class="bloc" data-id="m1d"><div class="tete">Statistiques et effectifs</div><textarea class="code">print(patients.describe().round(1))
+print(patients["region"].value_counts())
+patients["renonce"].mean()      # part des patients qui renoncent</textarea></div>
+<h3>Sélectionner, filtrer, résumer</h3>
+<p>Une colonne se sélectionne avec des crochets, des lignes avec une condition. <code>groupby()</code> calcule une statistique par groupe, l'équivalent de <code>bysort</code> en Stata ou de <code>aggregate()</code> en R.</p>
+<div class="bloc" data-id="m1e"><div class="tete">Filtrer et grouper</div><textarea class="code">non_assures = patients[patients["assure"] == 0]      # filtre sur les lignes
+print(len(non_assures), "patients non assurés")
+taux = patients.groupby("assure")["renonce"].mean()  # taux de renoncement par groupe
+print(taux.round(3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> 1 369 patients ne sont pas assurés. Leur taux de renoncement atteint 42,7 %, contre 21,7 % chez les assurés, soit presque le double. C'est une association brute, qui ne tient compte d'aucune autre différence entre les deux groupes.</div>
+<div class="note"><strong>Pour aller plus loin.</strong> L'atelier R d'Apak Science reprend ces manipulations en détail. Ici, l'objectif est d'en savoir assez pour préparer des données et entraîner des modèles.</div>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm1" data-ok="b"><p class="q">Quelle bibliothèque fournit les modèles de machine learning ?</p><div class="rep"><button data-r="a">pandas</button><button data-r="b">scikit-learn</button><button data-r="c">matplotlib</button></div><p class="expl" hidden>scikit-learn, importé sous le nom sklearn, rassemble les modèles. pandas gère les tables et matplotlib les graphiques.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm1a" data-x="Une moyenne d'une variable 0/1 est une proportion. Le filtre garde les patients avec une maladie chronique, puis mean() calcule leur taux de renoncement." data-sol="resultat = round(patients[patients[&quot;chronique&quot;] == 1][&quot;renonce&quot;].mean(), 3)"><div class="enonce"><h4><span>Exercice 1.1</span> Le renoncement des malades chroniques</h4><p>Range dans <code>resultat</code> le taux de renoncement des patients atteints d'une maladie chronique, arrondi à trois décimales.</p></div><textarea class="code">resultat = </textarea><div class="indice" hidden>Filtre avec patients["chronique"] == 1, puis prends la moyenne de la colonne renonce et arrondis avec round(..., 3).</div></div>
+<div class="bloc ex" data-id="xm1b" data-x="isna() repère les valeurs manquantes et sum() les compte. C'est le premier contrôle avant tout modèle, car la plupart des algorithmes de scikit-learn refusent les valeurs manquantes." data-sol="resultat = int(patients[&quot;revenu&quot;].isna().sum())"><div class="enonce"><h4><span>Exercice 1.2</span> Les revenus manquants</h4><p>Range dans <code>resultat</code> le nombre de valeurs manquantes de la colonne <code>revenu</code>, sous forme d'entier.</p></div><textarea class="code">resultat = </textarea><div class="indice" hidden>patients["revenu"].isna().sum(), le tout dans int().</div></div>
+</section>
+
+<!-- ===== Chapitre 2 ===== -->
+<section class="ch" id="ch2" data-titre="Ce que fait le ML">
+<div class="num">Chapitre 2</div>
+<h2>Ce que fait le machine learning, et ce qu'il ne fait pas</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Distinguer prédire et expliquer, apprentissage supervisé et non supervisé, et entraîner un premier modèle en quelques lignes avec la logique commune à tous les modèles de scikit-learn.</p>
+<h3>Prédire ou expliquer</h3>
+<p>Un économètre cherche le plus souvent à expliquer. Il veut savoir si l'assurance réduit le renoncement aux soins, et de combien, toutes choses égales par ailleurs. Le coefficient l'intéresse plus que la prédiction. Le machine learning vise d'abord à prédire. Il cherche le modèle qui devinera le mieux la situation d'une personne qu'il n'a jamais vue, quitte à utiliser une règle difficile à interpréter.</p>
+<p>Les deux démarches partagent des outils, comme la régression logistique, mais pas les mêmes critères de réussite. Un modèle qui prédit très bien peut se tromper complètement sur l'effet causal d'une variable, et un modèle causal correct peut prédire médiocrement. Garder cette distinction en tête évite les contresens les plus fréquents.</p>
+<table class="stack"><thead><tr><th>Question</th><th>Démarche</th><th>Critère de réussite</th></tr></thead><tbody>
+<tr><td>L'assurance réduit-elle le renoncement ?</td><td>Économétrie, inférence causale</td><td>Un effet sans biais et son intervalle de confiance</td></tr>
+<tr><td>Quels patients risquent de renoncer ?</td><td>Machine learning supervisé</td><td>Des prédictions justes sur de nouveaux patients</td></tr>
+<tr><td>Quels profils de patients existe-t-il ?</td><td>Machine learning non supervisé</td><td>Des groupes cohérents et utiles</td></tr>
+</tbody></table>
+<h3>Supervisé et non supervisé</h3>
+<p>En apprentissage supervisé, chaque observation porte une réponse connue, la cible. Le modèle apprend à la retrouver à partir des autres variables. Si la cible est une catégorie (renonce ou non), c'est une classification. Si c'est un nombre (une dépense), c'est une régression. En apprentissage non supervisé, il n'y a pas de cible. Le modèle cherche une structure dans les données, comme des groupes de patients qui se ressemblent.</p>
+<h3>La logique commune de scikit-learn</h3>
+<p>Tous les modèles de scikit-learn s'utilisent de la même façon. On crée le modèle, on l'entraîne avec <code>fit(X, y)</code>, puis on prédit avec <code>predict(X)</code>. <code>X</code> contient les variables explicatives, appelées caractéristiques (features), et <code>y</code> la cible. Une fois cette mécanique comprise, changer de modèle revient à changer une seule ligne.</p>
+<div class="bloc" data-id="m2a"><div class="tete">Un premier modèle en quelques lignes</div><textarea class="code">from sklearn.tree import DecisionTreeClassifier
+
+X = patients[["age", "assure", "distance_km", "chronique"]]   # caractéristiques
+y = patients["renonce"]                                        # cible
+
+modele = DecisionTreeClassifier(max_depth=3, random_state=0)   # profondeur 3, graine fixée
+modele.fit(X, y)                                               # apprentissage
+predictions = modele.predict(X)                                # prédictions sur les mêmes données
+print("Part de bonnes prédictions", round((predictions == y).mean(), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> L'arbre donne 67,2 % de bonnes prédictions. Ce chiffre paraît correct, mais il est mesuré sur les patients qui ont servi à l'entraînement, et un modèle qui répondrait toujours « ne renonce pas » obtiendrait déjà 64 % (la part de non-renonçants).</div>
+<p>Ce score est trompeur. Le modèle est évalué sur les patients qui ont servi à l'entraîner. C'est comme corriger un examen dont l'élève connaissait les questions. Le chapitre 4 montre comment évaluer honnêtement un modèle sur des données qu'il n'a pas vues.</p>
+<h3>Probabilités plutôt que décisions</h3>
+<p>En santé, une probabilité vaut souvent mieux qu'une décision binaire. <code>predict_proba()</code> renvoie, pour chaque patient, la probabilité estimée de chaque classe. On peut alors choisir un seuil adapté, par exemple contacter en priorité les patients dont le risque dépasse 50 %.</p>
+<div class="bloc" data-id="m2b"><div class="tete">predict_proba()</div><textarea class="code">probas = modele.predict_proba(X)[:, 1]     # colonne 1, probabilité de renoncer
+print(np.round(probas[:8], 3))
+print("Patients au-dessus de 50 %", int((probas &gt; 0.5).sum()))</textarea></div>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm2" data-ok="c"><p class="q">Prédire le montant de la dépense de santé d'un patient est…</p><div class="rep"><button data-r="a">une classification</button><button data-r="b">un apprentissage non supervisé</button><button data-r="c">une régression supervisée</button></div><p class="expl" hidden>La cible est connue et numérique, il s'agit donc d'une régression, au sens du machine learning.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm2a" data-x="fit() entraîne le modèle, predict() produit les classes prédites. La comparaison avec y donne une série de True et False dont la moyenne est le taux de bonnes prédictions." data-sol="m = DecisionTreeClassifier(max_depth=2, random_state=0)
+m.fit(patients[[&quot;assure&quot;, &quot;distance_km&quot;]], patients[&quot;renonce&quot;])
+resultat = round((m.predict(patients[[&quot;assure&quot;, &quot;distance_km&quot;]]) == patients[&quot;renonce&quot;]).mean(), 3)"><div class="enonce"><h4><span>Exercice 2.1</span> Un arbre à deux variables</h4><p>Entraîne un arbre de profondeur 2 (<code>random_state=0</code>) sur <code>assure</code> et <code>distance_km</code> pour prédire <code>renonce</code>, puis range dans <code>resultat</code> sa part de bonnes prédictions sur les mêmes données, arrondie à trois décimales.</p></div><textarea class="code">m = DecisionTreeClassifier(max_depth=2, random_state=0)
+m.fit(patients[["assure", "distance_km"]], patients["renonce"])
+resultat = </textarea><div class="indice" hidden>Compare m.predict(patients[["assure", "distance_km"]]) à patients["renonce"], puis prends la moyenne.</div></div>
+</section>
+
+<!-- ===== Chapitre 3 ===== -->
+<section class="ch" id="ch3" data-titre="Préparer les données">
+<div class="num">Chapitre 3</div>
+<h2>Préparer les données</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Traiter les valeurs manquantes, transformer les variables qualitatives en nombres, mettre les variables à la même échelle et éviter la fuite d'information, l'erreur la plus sournoise du machine learning.</p>
+<h3>Les valeurs manquantes</h3>
+<p>La plupart des modèles de scikit-learn refusent les valeurs manquantes. Trois options existent. Supprimer les lignes concernées, au risque de perdre de l'information et de biaiser l'échantillon. Remplacer la valeur manquante par une valeur plausible, la médiane par exemple, ce que l'on appelle imputer. Ou ajouter une variable indicatrice qui signale le manque, car le fait de ne pas déclarer son revenu peut lui-même être informatif.</p>
+<div class="bloc" data-id="m3a"><div class="tete">SimpleImputer</div><textarea class="code">from sklearn.impute import SimpleImputer
+
+imputeur = SimpleImputer(strategy="median")                 # remplace par la médiane
+revenu_impute = imputeur.fit_transform(patients[["revenu"]])
+print("Médiane utilisée", imputeur.statistics_[0])
+print("Valeurs manquantes après imputation", int(np.isnan(revenu_impute).sum()))</textarea></div>
+<h3>Les variables qualitatives</h3>
+<p>Un modèle ne calcule qu'avec des nombres. Une variable comme la région doit être transformée. L'encodage « one-hot » crée une colonne 0/1 par modalité, comme les indicatrices d'une régression. L'argument <code>drop="first"</code> retire la première modalité, qui sert de référence, utile pour les modèles linéaires.</p>
+<div class="bloc" data-id="m3b"><div class="tete">OneHotEncoder</div><textarea class="code">from sklearn.preprocessing import OneHotEncoder
+
+encodeur = OneHotEncoder(drop="first", sparse_output=False)  # une colonne par modalité, sauf la référence
+regions = encodeur.fit_transform(patients[["region"]])
+print(encodeur.get_feature_names_out())
+print(regions[:3])</textarea></div>
+<h3>Mettre les variables à la même échelle</h3>
+<p>Le revenu se compte en dizaines de milliers de FCFA, la distance en kilomètres. Pour les modèles fondés sur des distances (k plus proches voisins, SVM, k-means) ou sur une pénalité (Lasso, Ridge), cette différence d'échelle fausse tout. La standardisation centre chaque variable sur 0 et la ramène à un écart-type de 1. Les arbres et les forêts n'en ont pas besoin.</p>
+<div class="bloc" data-id="m3c"><div class="tete">StandardScaler</div><textarea class="code">from sklearn.preprocessing import StandardScaler
+
+echelle = StandardScaler()
+std = echelle.fit_transform(patients[["age", "distance_km"]])
+print("Moyennes après", np.round(std.mean(axis=0), 3))
+print("Écarts-types après", np.round(std.std(axis=0), 3))</textarea></div>
+<h3>La fuite d'information</h3>
+<p>La fuite d'information (data leakage) survient quand le modèle apprend quelque chose qu'il ne connaîtra pas au moment de prédire. Deux formes reviennent souvent. Une variable qui contient la réponse, comme un code de facturation qui n'existe que si le patient a été hospitalisé. Et une préparation faite sur toute la base avant le découpage, par exemple une médiane calculée en incluant les patients de test. Dans les deux cas, le modèle paraît excellent pendant l'étude et déçoit en pratique.</p>
+<div class="note"><strong>La règle.</strong> Tout ce qui s'apprend sur les données (médiane d'imputation, moyenne et écart-type de standardisation, modalités d'encodage) doit s'apprendre sur la base d'apprentissage seule, puis s'appliquer telle quelle à la base de test. Les pipelines du chapitre 6 garantissent cette règle automatiquement.</div>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm3" data-ok="a"><p class="q">Pour quel modèle la standardisation des variables est-elle inutile ?</p><div class="rep"><button data-r="a">Une forêt aléatoire</button><button data-r="b">Les k plus proches voisins</button><button data-r="c">Une régression Lasso</button></div><p class="expl" hidden>Un arbre coupe chaque variable selon un seuil, et un seuil ne dépend pas de l'unité. Les k plus proches voisins et le Lasso, eux, sont sensibles à l'échelle.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm3a" data-x="get_feature_names_out() liste les colonnes créées. Avec drop=&quot;first&quot;, six régions donnent cinq colonnes, la première région servant de référence." data-sol="enc = OneHotEncoder(drop=&quot;first&quot;, sparse_output=False)
+enc.fit(patients[[&quot;region&quot;]])
+resultat = len(enc.get_feature_names_out())"><div class="enonce"><h4><span>Exercice 3.1</span> Combien de colonnes ?</h4><p>Encode <code>region</code> avec <code>OneHotEncoder(drop="first", sparse_output=False)</code> et range dans <code>resultat</code> le nombre de colonnes produites.</p></div><textarea class="code">enc = OneHotEncoder(drop="first", sparse_output=False)
+enc.fit(patients[["region"]])
+resultat = </textarea><div class="indice" hidden>len(enc.get_feature_names_out()).</div></div>
+<div class="bloc ex" data-id="xm3b" data-x="SimpleImputer(strategy=&quot;mean&quot;) apprend la moyenne de la colonne, stockée dans statistics_. La moyenne dépasse la médiane, signe d'une distribution des revenus étirée vers les hauts revenus." data-sol="imp = SimpleImputer(strategy=&quot;mean&quot;)
+imp.fit(patients[[&quot;revenu&quot;]])
+resultat = round(float(imp.statistics_[0]))"><div class="enonce"><h4><span>Exercice 3.2</span> Imputer par la moyenne</h4><p>Crée un <code>SimpleImputer</code> qui remplace par la moyenne, ajuste-le sur <code>revenu</code>, puis range dans <code>resultat</code> la valeur qu'il utiliserait, arrondie à l'unité.</p></div><textarea class="code">imp = SimpleImputer(strategy=)
+imp.fit(patients[["revenu"]])
+resultat = </textarea><div class="indice" hidden>strategy="mean", puis round(float(imp.statistics_[0])).</div></div>
+</section>
+
+<!-- ===== Chapitre 4 ===== -->
+<section class="ch" id="ch4" data-titre="Apprentissage et test">
+<div class="num">Chapitre 4</div>
+<h2>Apprentissage, test et validation croisée</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Découper une base pour évaluer honnêtement un modèle, reconnaître le surapprentissage et utiliser la validation croisée pour comparer des modèles.</p>
+<h3>Découper la base</h3>
+<p>On sépare les données en deux. La base d'apprentissage sert à entraîner le modèle, la base de test, mise de côté, sert à mesurer sa performance sur des patients qu'il n'a jamais vus. Une répartition 75 % et 25 % est courante. L'argument <code>stratify=y</code> conserve la même proportion de renoncement dans les deux bases, utile quand une classe est minoritaire.</p>
+<div class="bloc" data-id="m4a"><div class="tete">train_test_split</div><textarea class="code">from sklearn.model_selection import train_test_split
+
+X = patients[["age", "assure", "distance_km", "chronique"]]
+y = patients["renonce"]
+X_app, X_test, y_app, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42, stratify=y)    # 25 % en test, graine fixée
+print(len(X_app), "en apprentissage,", len(X_test), "en test")
+print("Taux de renoncement", round(y_app.mean(), 3), "et", round(y_test.mean(), 3))</textarea></div>
+<h3>Le surapprentissage</h3>
+<p>Un modèle trop souple apprend par cœur les particularités de la base d'apprentissage, bruit compris. Il obtient alors un score excellent sur les données vues et médiocre sur les nouvelles. C'est le surapprentissage (overfitting). Un arbre de décision sans limite de profondeur en est l'exemple type. Le graphique compare les scores en apprentissage et en test selon la profondeur de l'arbre.</p>
+<div class="bloc" data-id="m4b" data-plot="1"><div class="tete">Profondeur de l'arbre et surapprentissage</div><textarea class="code">from sklearn.tree import DecisionTreeClassifier
+profondeurs = range(1, 16)
+score_app, score_test = [], []
+for p in profondeurs:
+    arbre = DecisionTreeClassifier(max_depth=p, random_state=0).fit(X_app, y_app)
+    score_app.append(arbre.score(X_app, y_app))     # score() donne le taux de bonnes prédictions
+    score_test.append(arbre.score(X_test, y_test))
+plt.plot(profondeurs, score_app, "o-", label="Apprentissage", color="#8f2d2d")
+plt.plot(profondeurs, score_test, "s-", label="Test", color="#1d5aa0")
+plt.xlabel("Profondeur maximale de l'arbre"); plt.ylabel("Part de bonnes prédictions")
+plt.title("Plus l'arbre est profond, plus l'écart se creuse"); plt.legend()
+print("Meilleure profondeur en test", list(profondeurs)[int(np.argmax(score_test))])</textarea></div>
+<h3>La validation croisée</h3>
+<p>Un seul découpage dépend du hasard. La validation croisée à k plis découpe la base d'apprentissage en k parts, entraîne le modèle k fois en gardant chaque fois une part pour l'évaluer, puis fait la moyenne des k scores. On obtient une estimation plus stable de la performance, et une idée de sa variabilité.</p>
+<div class="bloc" data-id="m4c"><div class="tete">cross_val_score</div><textarea class="code">from sklearn.model_selection import cross_val_score
+for p in [2, 4, 8, None]:                          # None signifie profondeur illimitée
+    scores = cross_val_score(DecisionTreeClassifier(max_depth=p, random_state=0),
+                             X_app, y_app, cv=5)   # 5 plis
+    print("profondeur", p, "score moyen", round(scores.mean(), 3), "écart-type", round(scores.std(), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> L'arbre de profondeur 2 obtient le meilleur score moyen (0,659). Le score baisse quand l'arbre s'approfondit, jusqu'à 0,569 sans limite de profondeur, et son écart-type augmente. C'est la signature du surapprentissage.</div>
+<div class="note"><strong>La base de test reste fermée.</strong> Les choix de modèle et de réglages se font avec la validation croisée sur la base d'apprentissage. La base de test ne sert qu'une fois, à la fin, pour mesurer la performance du modèle retenu. L'utiliser pour choisir revient à tricher avec soi-même.</div>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm4" data-ok="b"><p class="q">Un modèle obtient 99 % de bonnes prédictions en apprentissage et 61 % en test. C'est le signe…</p><div class="rep"><button data-r="a">d'un modèle excellent</button><button data-r="b">d'un surapprentissage</button><button data-r="c">d'une base de test trop grande</button></div><p class="expl" hidden>Un grand écart entre apprentissage et test indique que le modèle a appris par cœur les données vues au lieu de règles générales.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm4a" data-x="Avec test_size=0.2, 20 % des 2 000 patients vont dans la base de test, soit 400 lignes." data-sol="Xa, Xt, ya, yt = train_test_split(X, y, test_size=0.2, random_state=1)
+resultat = len(Xt)"><div class="enonce"><h4><span>Exercice 4.1</span> Un découpage 80 et 20</h4><p>Découpe <code>X</code> et <code>y</code> avec 20 % en test (<code>random_state=1</code>) et range dans <code>resultat</code> le nombre de lignes de la base de test.</p></div><textarea class="code">Xa, Xt, ya, yt = train_test_split(X, y, test_size=, random_state=1)
+resultat = </textarea><div class="indice" hidden>test_size=0.2, puis len(Xt).</div></div>
+<div class="bloc ex" data-id="xm4b" data-x="cross_val_score renvoie un score par pli. Leur moyenne estime la performance attendue sur de nouvelles données." data-sol="s = cross_val_score(DecisionTreeClassifier(max_depth=3, random_state=0), X_app, y_app, cv=10)
+resultat = round(s.mean(), 3)"><div class="enonce"><h4><span>Exercice 4.2</span> Une validation croisée à 10 plis</h4><p>Évalue un arbre de profondeur 3 (<code>random_state=0</code>) par validation croisée à 10 plis sur <code>X_app</code> et <code>y_app</code>, et range dans <code>resultat</code> le score moyen arrondi à trois décimales.</p></div><textarea class="code">s = cross_val_score(DecisionTreeClassifier(max_depth=3, random_state=0), X_app, y_app, cv=)
+resultat = </textarea><div class="indice" hidden>cv=10, puis round(s.mean(), 3).</div></div>
+</section>
+
+<!-- ===== Chapitre 5 ===== -->
+<section class="ch" id="ch5" data-dep="ch4" data-titre="Mesurer la qualité">
+<div class="num">Chapitre 5</div>
+<h2>Mesurer la qualité d'un modèle de classification</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Lire une matrice de confusion, calculer la sensibilité, la spécificité, la précision et le F1, tracer une courbe ROC et comprendre pourquoi le taux de bonnes prédictions trompe quand une classe est rare.</p>
+<h3>La matrice de confusion</h3>
+<p>Elle croise la réalité et la prédiction. Les vrais positifs sont les patients qui renoncent et que le modèle repère. Les faux négatifs sont ceux qui renoncent mais que le modèle rate. Les faux positifs sont signalés à tort, les vrais négatifs correctement écartés. En santé, un faux négatif et un faux positif n'ont pas le même coût, et le bon modèle dépend de ce que l'on veut éviter en priorité.</p>
+<div class="bloc" data-id="m5a"><div class="tete">confusion_matrix</div><textarea class="code">from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix
+
+logit = LogisticRegression(max_iter=1000).fit(X_app, y_app)
+y_pred = logit.predict(X_test)
+cm = confusion_matrix(y_test, y_pred)            # lignes, réalité ; colonnes, prédiction
+print(cm)
+vn, fp, fn, vp = cm.ravel()
+print("Vrais positifs", vp, "faux négatifs", fn, "faux positifs", fp, "vrais négatifs", vn)</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Sur 180 renonçants de la base de test, le modèle n'en repère que 52 et en rate 128. Il se trompe peu quand il signale quelqu'un (34 fausses alertes), mais il signale trop peu de monde au seuil par défaut de 0,5.</div>
+<h3>Sensibilité, spécificité, précision, F1</h3>
+<p>La sensibilité (ou rappel) est la part des vrais renoncements que le modèle repère. La spécificité est la part des non-renoncements correctement écartés. La précision est la part des patients signalés qui renoncent vraiment. Le F1 combine précision et sensibilité en une seule note. <code>classification_report</code> les affiche toutes.</p>
+<div class="bloc" data-id="m5b"><div class="tete">Les indicateurs</div><textarea class="code">from sklearn.metrics import classification_report, recall_score
+print(classification_report(y_test, y_pred, digits=3))
+sensibilite = recall_score(y_test, y_pred)               # rappel de la classe 1
+specificite = vn / (vn + fp)
+print("Sensibilité", round(sensibilite, 3), "spécificité", round(specificite, 3))</textarea></div>
+<h3>Le piège des classes rares</h3>
+<p>Imagine une maladie qui touche 5 % des patients. Un modèle qui répond toujours « pas malade » obtient 95 % de bonnes prédictions sans rien repérer. Le taux de bonnes prédictions n'a alors aucun sens. On regarde la sensibilité, la précision, l'AUC, et on peut abaisser le seuil de décision pour repérer plus de cas, au prix de plus de fausses alertes.</p>
+<div class="bloc" data-id="m5c"><div class="tete">Changer le seuil de décision</div><textarea class="code">probas = logit.predict_proba(X_test)[:, 1]
+for seuil in [0.5, 0.4, 0.3]:
+    pred = (probas &gt;= seuil).astype(int)
+    print("seuil", seuil, "sensibilité", round(recall_score(y_test, pred), 3),
+          "patients signalés", int(pred.sum()))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> En abaissant le seuil de 0,5 à 0,3, la sensibilité passe de 28,9 % à 81,1 %, mais le nombre de patients signalés passe de 86 à 360 sur 500. Le bon seuil dépend du nombre de personnes que le programme peut réellement contacter.</div>
+<h3>La courbe ROC et l'AUC</h3>
+<p>La courbe ROC montre, pour tous les seuils possibles, la sensibilité en fonction du taux de faux positifs. L'aire sous la courbe (AUC) résume le pouvoir de classement, de 0,5 pour un tirage au hasard à 1 pour un modèle parfait. Elle ne dépend pas du seuil choisi.</p>
+<div class="bloc" data-id="m5d" data-plot="1"><div class="tete">roc_curve et roc_auc_score</div><textarea class="code">from sklearn.metrics import roc_curve, roc_auc_score
+fpr, tpr, _ = roc_curve(y_test, probas)
+auc = roc_auc_score(y_test, probas)
+plt.plot(fpr, tpr, color="#8f2d2d", lw=3, label="Logit, AUC = " + str(round(auc, 3)))
+plt.plot([0, 1], [0, 1], "--", color="grey", label="Hasard")
+plt.xlabel("Taux de faux positifs"); plt.ylabel("Sensibilité"); plt.legend()
+plt.title("Courbe ROC sur la base de test")
+print("AUC", round(auc, 3))</textarea></div>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm5" data-ok="c"><p class="q">Pour un dépistage où rater un malade est grave, quel indicateur surveiller en priorité ?</p><div class="rep"><button data-r="a">La précision</button><button data-r="b">Le taux de bonnes prédictions</button><button data-r="c">La sensibilité</button></div><p class="expl" hidden>La sensibilité mesure la part des malades repérés. Un dépistage vise d'abord à ne rater personne, quitte à vérifier ensuite les fausses alertes.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm5a" data-x="roc_auc_score prend les vraies classes et les probabilités prédites. L'AUC ne dépend pas du seuil, elle mesure la capacité du modèle à classer un renonçant au-dessus d'un non-renonçant." data-sol="resultat = round(roc_auc_score(y_test, logit.predict_proba(X_test)[:, 1]), 3)"><div class="enonce"><h4><span>Exercice 5.1</span> L'AUC du logit</h4><p>Range dans <code>resultat</code> l'AUC du modèle <code>logit</code> sur la base de test, arrondie à trois décimales.</p></div><textarea class="code">resultat = </textarea><div class="indice" hidden>roc_auc_score(y_test, logit.predict_proba(X_test)[:, 1]).</div></div>
+<div class="bloc ex" data-id="xm5b" data-x="Abaisser le seuil à 0,3 signale plus de patients. La sensibilité monte, au prix de davantage de faux positifs." data-sol="pred = (logit.predict_proba(X_test)[:, 1] &gt;= 0.3).astype(int)
+resultat = round(recall_score(y_test, pred), 3)"><div class="enonce"><h4><span>Exercice 5.2</span> La sensibilité au seuil de 0,3</h4><p>Prédis la classe 1 quand la probabilité dépasse ou égale 0,3, puis range dans <code>resultat</code> la sensibilité obtenue, arrondie à trois décimales.</p></div><textarea class="code">pred = (logit.predict_proba(X_test)[:, 1] &gt;= ).astype(int)
+resultat = </textarea><div class="indice" hidden>Le seuil est 0.3, puis round(recall_score(y_test, pred), 3).</div></div>
+</section>
+
+<!-- ===== Chapitre 6 ===== -->
+<section class="ch" id="ch6" data-titre="Les pipelines">
+<div class="num">Chapitre 6</div>
+<h2>Les pipelines et le réglage des hyperparamètres</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Enchaîner préparation des données et modèle dans un pipeline, traiter variables numériques et qualitatives en même temps, et choisir les hyperparamètres par recherche sur grille avec validation croisée.</p>
+<h3>Pourquoi un pipeline</h3>
+<p>Un pipeline enchaîne les étapes (imputation, encodage, standardisation, modèle) en un seul objet. Il s'entraîne avec <code>fit()</code> et prédit avec <code>predict()</code>, comme un modèle. Son intérêt principal est la sécurité. Chaque étape apprend sur la base d'apprentissage seule, puis s'applique telle quelle au test, ce qui supprime la fuite d'information décrite au chapitre 3.</p>
+<h3>Traiter chaque type de variable</h3>
+<p><code>ColumnTransformer</code> applique une préparation différente selon les colonnes. Ici, les variables numériques sont imputées puis standardisées, les variables qualitatives sont encodées. Le tout est relié à une régression logistique.</p>
+<div class="bloc" data-id="m6a"><div class="tete">ColumnTransformer et Pipeline</div><textarea class="code">from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+
+numeriques = ["age", "revenu", "distance_km"]
+qualitatives = ["assure", "chronique", "sexe", "region"]
+preparation = ColumnTransformer([
+    ("num", Pipeline([("imputer", SimpleImputer(strategy="median")),
+                      ("echelle", StandardScaler())]), numeriques),
+    ("qual", OneHotEncoder(drop="first", handle_unknown="ignore"), qualitatives)
+])
+pipe = Pipeline([("prep", preparation), ("modele", LogisticRegression(max_iter=1000))])
+
+Xc = patients[numeriques + qualitatives]               # toutes les variables, revenu manquant compris
+Xc_app, Xc_test, yc_app, yc_test = train_test_split(Xc, patients["renonce"], test_size=0.25,
+                                                    random_state=42, stratify=patients["renonce"])
+pipe.fit(Xc_app, yc_app)
+print("AUC en test", round(roc_auc_score(yc_test, pipe.predict_proba(Xc_test)[:, 1]), 3))</textarea></div>
+<h3>Les hyperparamètres</h3>
+<p>Les paramètres sont appris par le modèle (les coefficients d'un logit). Les hyperparamètres sont fixés avant l'apprentissage (la profondeur d'un arbre, l'intensité de la pénalité). Pour les choisir, <code>GridSearchCV</code> essaie toutes les combinaisons d'une grille, évalue chacune par validation croisée et garde la meilleure. Le nom d'un hyperparamètre dans un pipeline s'écrit <code>étape__paramètre</code>, avec deux tirets bas.</p>
+<div class="bloc" data-id="m6b"><div class="tete">GridSearchCV</div><textarea class="code">from sklearn.model_selection import GridSearchCV
+grille = {"modele__C": [0.01, 0.1, 1, 10]}               # C, inverse de l'intensité de la pénalité
+recherche = GridSearchCV(pipe, grille, cv=5, scoring="roc_auc")
+recherche.fit(Xc_app, yc_app)
+print("Meilleur C", recherche.best_params_["modele__C"])
+print("AUC moyenne en validation croisée", round(recherche.best_score_, 3))
+print("AUC en test", round(roc_auc_score(yc_test, recherche.predict_proba(Xc_test)[:, 1]), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> La recherche retient C = 0,1, une pénalité un peu plus forte que par défaut. Le gain reste faible, l'AUC en test vaut 0,659 contre 0,660 sans réglage. Avec peu de variables, la pénalité change peu les choses.</div>
+<div class="note"><strong>Un pipeline se sauvegarde.</strong> Sur ton ordinateur, <code>joblib.dump(recherche.best_estimator_, "modele.joblib")</code> enregistre le pipeline complet, préparation comprise. On peut ensuite le recharger et l'appliquer à de nouveaux patients sans refaire aucune étape à la main.</div>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm6" data-ok="b"><p class="q">Dans un pipeline dont le modèle s'appelle « modele », comment désigner l'hyperparamètre max_depth dans une grille ?</p><div class="rep"><button data-r="a">"max_depth"</button><button data-r="b">"modele__max_depth"</button><button data-r="c">"modele.max_depth"</button></div><p class="expl" hidden>Dans un pipeline, on écrit le nom de l'étape, deux tirets bas, puis le nom de l'hyperparamètre.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm6a" data-x="Le pipeline applique la même préparation, puis un arbre au lieu d'un logit. Changer de modèle revient à changer une seule étape." data-sol="from sklearn.tree import DecisionTreeClassifier
+p = Pipeline([(&quot;prep&quot;, preparation), (&quot;modele&quot;, DecisionTreeClassifier(max_depth=4, random_state=0))])
+p.fit(Xc_app, yc_app)
+resultat = round(roc_auc_score(yc_test, p.predict_proba(Xc_test)[:, 1]), 3)"><div class="enonce"><h4><span>Exercice 6.1</span> Changer de modèle dans le pipeline</h4><p>Construis un pipeline avec la même <code>preparation</code> et un arbre de profondeur 4 (<code>random_state=0</code>), entraîne-le sur <code>Xc_app</code>, puis range dans <code>resultat</code> son AUC en test arrondie à trois décimales.</p></div><textarea class="code">p = Pipeline([("prep", preparation), ("modele", DecisionTreeClassifier(max_depth=4, random_state=0))])
+p.fit(Xc_app, yc_app)
+resultat = </textarea><div class="indice" hidden>roc_auc_score(yc_test, p.predict_proba(Xc_test)[:, 1]), arrondi à 3 décimales.</div></div>
+</section>
+<!-- ===== Chapitre 7 ===== -->
+<section class="ch" id="ch7" data-titre="Régression et régularisation">
+<div class="num">Chapitre 7</div>
+<h2>Régression linéaire et régularisation, prédire la dépense de santé</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Prédire une variable numérique, mesurer l'erreur avec la RMSE et le R², et comprendre comment le Lasso et le Ridge évitent le surapprentissage quand les variables sont nombreuses.</p>
+<h3>Le sujet et les données</h3>
+<p>Une caisse d'assurance veut anticiper la dépense annuelle de ses assurés pour fixer ses provisions. La base <code>depenses</code> contient 1 500 assurés fictifs et 20 variables candidates. Seules six influencent réellement la dépense dans la simulation, les quatorze autres sont du bruit. C'est la situation typique où un modèle trop riche surapprend.</p>
+<div class="bloc" data-id="m7setup" data-init="1"><div class="tete">Création de la base depenses (déjà exécuté au chargement)</div><textarea class="code">rng7 = np.random.default_rng(7)
+n7 = 1500
+depenses = pd.DataFrame({
+    "age": rng7.integers(18, 90, n7),
+    "nb_consult": rng7.poisson(4, n7),
+    "chronique": rng7.binomial(1, 0.25, n7),
+    "hospit_an_passe": rng7.binomial(1, 0.1, n7),
+    "imc": np.round(rng7.normal(25, 4.5, n7), 1),
+    "fumeur": rng7.binomial(1, 0.2, n7),
+})
+for k in range(1, 15):                                   # 14 variables de bruit
+    depenses["bruit_" + str(k)] = np.round(rng7.normal(0, 1, n7), 2)
+depenses["depense"] = np.round(20000 + 900 * depenses["age"] + 9000 * depenses["nb_consult"]
+    + 60000 * depenses["chronique"] + 150000 * depenses["hospit_an_passe"]
+    + 1500 * (depenses["imc"] - 25) + 25000 * depenses["fumeur"] + rng7.normal(0, 60000, n7))
+depenses.shape</textarea></div>
+<h3>Une régression linéaire avec toutes les variables</h3>
+<p>On commence par une régression linéaire ordinaire avec les 20 variables. Pour juger le modèle, deux mesures. La RMSE, racine de l'erreur quadratique moyenne, exprime l'erreur typique en FCFA. Le R² donne la part de la variance de la dépense expliquée, sur la base de test.</p>
+<div class="bloc" data-id="m7a"><div class="tete">LinearRegression</div><textarea class="code">from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+Xd = depenses.drop(columns="depense")
+yd = depenses["depense"]
+Xd_app, Xd_test, yd_app, yd_test = train_test_split(Xd, yd, test_size=0.3, random_state=0)
+
+mco = LinearRegression().fit(Xd_app, yd_app)
+pred_mco = mco.predict(Xd_test)
+print("RMSE en test", round(np.sqrt(mean_squared_error(yd_test, pred_mco))))
+print("R² en apprentissage", round(mco.score(Xd_app, yd_app), 3), "en test", round(r2_score(yd_test, pred_mco), 3))</textarea></div>
+<h3>Le Lasso et le Ridge</h3>
+<p>La régularisation ajoute une pénalité sur la taille des coefficients. Le Ridge réduit tous les coefficients vers zéro sans les annuler. Le Lasso peut en annuler certains, ce qui revient à sélectionner les variables. L'intensité de la pénalité, <code>alpha</code>, se choisit par validation croisée avec <code>LassoCV</code> et <code>RidgeCV</code>. Les variables doivent être standardisées, sinon la pénalité frappe davantage les variables aux petites unités.</p>
+<div class="bloc" data-id="m7b"><div class="tete">LassoCV et RidgeCV</div><textarea class="code">from sklearn.linear_model import LassoCV, RidgeCV
+from sklearn.pipeline import make_pipeline
+
+lasso = make_pipeline(StandardScaler(), LassoCV(cv=5, random_state=0)).fit(Xd_app, yd_app)
+ridge = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(-2, 4, 30))).fit(Xd_app, yd_app)
+for nom, m in [("MCO", mco), ("Ridge", ridge), ("Lasso", lasso)]:
+    p = m.predict(Xd_test)
+    print(nom, "RMSE", round(np.sqrt(mean_squared_error(yd_test, p))), "R²", round(r2_score(yd_test, p), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Les trois modèles obtiennent un R² en test proche de 0,47, avec une erreur typique d'environ 60 000 FCFA. Le Lasso fait à peine mieux (R² de 0,474). Avec 1 050 assurés pour 20 variables, les MCO surapprennent peu, ce qui laisse peu de place au gain de la régularisation.</div>
+<h3>Les variables gardées par le Lasso</h3>
+<div class="bloc" data-id="m7c"><div class="tete">Coefficients du Lasso</div><textarea class="code">coefs = pd.Series(lasso[-1].coef_, index=Xd.columns)       # coefficients sur variables standardisées
+print("alpha retenu", round(lasso[-1].alpha_, 1))
+print("Variables gardées", int((coefs != 0).sum()), "sur", len(coefs))
+print(coefs[coefs != 0].round(0).sort_values(ascending=False))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Le Lasso garde 10 variables sur 20. Les six vraies variables arrivent en tête, l'hospitalisation de l'année passée en premier, et les quatre variables de bruit conservées ont des coefficients minuscules. Le modèle retrouve donc l'essentiel de la structure simulée.</div>
+<h3>Discussion et limites</h3>
+<p>Sur ces données, les trois modèles prédisent presque aussi bien, car 1 050 observations suffisent pour estimer 20 coefficients. La régularisation devient décisive quand les variables sont nombreuses au regard des observations, par exemple des centaines de codes diagnostiques. Le Lasso apporte aussi un modèle plus simple à expliquer à un gestionnaire. Sa sélection reste toutefois instable quand des variables sont corrélées, et un coefficient de Lasso, réduit par la pénalité, ne s'interprète pas comme un effet causal.</p>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm7" data-ok="a"><p class="q">Quelle méthode peut annuler exactement certains coefficients ?</p><div class="rep"><button data-r="a">Le Lasso</button><button data-r="b">Le Ridge</button><button data-r="c">Les MCO</button></div><p class="expl" hidden>La pénalité du Lasso, en valeur absolue, pousse certains coefficients exactement à zéro. Celle du Ridge, au carré, les réduit sans les annuler.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm7a" data-x="La RMSE s'exprime dans l'unité de la cible, ici en FCFA. Elle donne l'ordre de grandeur de l'erreur commise sur un assuré typique." data-sol="p = ridge.predict(Xd_test)
+resultat = round(float(np.sqrt(mean_squared_error(yd_test, p))))"><div class="enonce"><h4><span>Exercice 7.1</span> La RMSE du Ridge</h4><p>Range dans <code>resultat</code> la RMSE du modèle <code>ridge</code> sur la base de test, arrondie à l'unité.</p></div><textarea class="code">p = ridge.predict(Xd_test)
+resultat = </textarea><div class="indice" hidden>round(float(np.sqrt(mean_squared_error(yd_test, p)))).</div></div>
+<div class="bloc ex" data-id="xm7b" data-x="Un modèle simple avec les six vraies variables fait aussi bien que le modèle à vingt variables. C'est ce que le Lasso cherche à retrouver automatiquement." data-sol="vraies = [&quot;age&quot;, &quot;nb_consult&quot;, &quot;chronique&quot;, &quot;hospit_an_passe&quot;, &quot;imc&quot;, &quot;fumeur&quot;]
+m = LinearRegression().fit(Xd_app[vraies], yd_app)
+resultat = round(r2_score(yd_test, m.predict(Xd_test[vraies])), 3)"><div class="enonce"><h4><span>Exercice 7.2</span> Le modèle avec les seules vraies variables</h4><p>Estime une régression linéaire avec les six vraies variables (<code>age</code>, <code>nb_consult</code>, <code>chronique</code>, <code>hospit_an_passe</code>, <code>imc</code>, <code>fumeur</code>) et range dans <code>resultat</code> son R² en test, arrondi à trois décimales.</p></div><textarea class="code">vraies = ["age", "nb_consult", "chronique", "hospit_an_passe", "imc", "fumeur"]
+m = LinearRegression().fit(Xd_app[vraies], yd_app)
+resultat = </textarea><div class="indice" hidden>round(r2_score(yd_test, m.predict(Xd_test[vraies])), 3).</div></div>
+</section>
+
+<!-- ===== Chapitre 8 ===== -->
+<section class="ch" id="ch8" data-dep="ch6" data-titre="Régression logistique">
+<div class="num">Chapitre 8</div>
+<h2>La régression logistique, repérer le renoncement aux soins</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Utiliser la régression logistique comme outil de prédiction, lire ses coefficients, régler sa pénalité et la comparer à la régression logistique de l'économètre.</p>
+<h3>Le sujet</h3>
+<p>Un programme d'accompagnement veut contacter en priorité les patients qui risquent de renoncer à leurs soins. On reprend la base <code>patients</code> et le pipeline du chapitre 6. L'objectif est un classement fiable des patients selon leur risque, mesuré par l'AUC.</p>
+<h3>Le logit dans scikit-learn</h3>
+<p>Le modèle est le même que celui de l'économètre, mais scikit-learn applique par défaut une légère pénalité Ridge (<code>C=1</code>) et ne fournit ni écarts-types ni p-valeurs. Il ne cherche pas à tester des effets, seulement à bien prédire. Sur variables standardisées, les coefficients se comparent entre eux, et leur exponentielle donne des rapports de cotes pour une hausse d'un écart-type.</p>
+<div class="bloc" data-id="m8a"><div class="tete">Coefficients du logit pénalisé</div><textarea class="code">pipe_logit = Pipeline([("prep", preparation), ("modele", LogisticRegression(max_iter=1000))])
+pipe_logit.fit(Xc_app, yc_app)
+noms = pipe_logit["prep"].get_feature_names_out()
+coef = pd.Series(pipe_logit["modele"].coef_[0], index=noms)
+print(pd.DataFrame({"coef": coef.round(3), "rapport_cotes": np.exp(coef).round(3)}).sort_values("coef"))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Les coefficients sont estimés sur variables standardisées. Être assuré divise la cote de renoncement par trois environ (rapport de cotes de 0,33). Une distance plus grande d'un écart-type la multiplie par 1,57, et une maladie chronique par 1,56. Le revenu réduit le risque, et le sexe n'a presque pas d'effet, ce qui correspond à la simulation.</div>
+<h3>Performance et seuil</h3>
+<div class="bloc" data-id="m8b"><div class="tete">AUC et matrice de confusion au seuil de 0,4</div><textarea class="code">pr = pipe_logit.predict_proba(Xc_test)[:, 1]
+print("AUC", round(roc_auc_score(yc_test, pr), 3))
+pred04 = (pr &gt;= 0.4).astype(int)
+print(confusion_matrix(yc_test, pred04))
+print("Sensibilité", round(recall_score(yc_test, pred04), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> L'AUC vaut 0,66. Au seuil de 0,4, le modèle repère 49,4 % des renonçants (89 sur 180), avec 92 fausses alertes. Le pouvoir de classement reste modeste, car le renoncement dépend ici en grande partie du hasard, comme dans la réalité où de nombreux facteurs ne sont pas mesurés.</div>
+<h3>Le regard de l'économètre</h3>
+<p>Le même modèle, estimé sans pénalité avec <code>statsmodels</code> sur ton ordinateur, donnerait des coefficients très proches, avec leurs écarts-types et leurs p-valeurs. La différence tient à l'usage. L'économètre lit le coefficient de l'assurance pour en tirer une conclusion sur l'effet de l'assurance, ce qui exige une réflexion sur la sélection des assurés. Le praticien du machine learning se contente de savoir que l'assurance aide à prédire. Les deux lectures sont légitimes, à condition de ne pas les confondre.</p>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm8" data-ok="b"><p class="q">Pourquoi LogisticRegression de scikit-learn ne donne-t-il pas de p-valeurs ?</p><div class="rep"><button data-r="a">Parce que le modèle est faux</button><button data-r="b">Parce que la bibliothèque vise la prédiction, pas l'inférence</button><button data-r="c">Parce que les p-valeurs n'existent pas pour un logit</button></div><p class="expl" hidden>scikit-learn est conçu pour prédire. Pour l'inférence (écarts-types, tests), on utilise statsmodels en Python ou glm() en R.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm8a" data-x="Une pénalité plus forte (C petit) réduit les coefficients. L'AUC change peu tant que la pénalité reste raisonnable." data-sol="p = Pipeline([(&quot;prep&quot;, preparation), (&quot;modele&quot;, LogisticRegression(C=0.05, max_iter=1000))]).fit(Xc_app, yc_app)
+resultat = round(roc_auc_score(yc_test, p.predict_proba(Xc_test)[:, 1]), 3)"><div class="enonce"><h4><span>Exercice 8.1</span> Une pénalité plus forte</h4><p>Entraîne le même pipeline avec <code>LogisticRegression(C=0.05, max_iter=1000)</code> et range dans <code>resultat</code> son AUC en test, arrondie à trois décimales.</p></div><textarea class="code">p = Pipeline([("prep", preparation), ("modele", LogisticRegression(C=, max_iter=1000))]).fit(Xc_app, yc_app)
+resultat = </textarea><div class="indice" hidden>C=0.05, puis roc_auc_score(yc_test, p.predict_proba(Xc_test)[:, 1]).</div></div>
+<div class="bloc ex" data-id="xm8b" data-x="exp() d'un coefficient de logit donne un rapport de cotes. Inférieur à 1 pour l'assurance, il traduit une cote de renoncement plus faible chez les assurés." data-sol="resultat = round(float(np.exp(coef[&quot;qual__assure_1&quot;])), 3)"><div class="enonce"><h4><span>Exercice 8.2</span> Le rapport de cotes de l'assurance</h4><p>À partir de la série <code>coef</code> du bloc 8.3, range dans <code>resultat</code> le rapport de cotes de la variable <code>qual__assure_1</code>, arrondi à trois décimales.</p></div><textarea class="code">resultat = </textarea><div class="indice" hidden>float(np.exp(coef["qual__assure_1"])), arrondi à 3 décimales.</div></div>
+</section>
+
+<!-- ===== Chapitre 9 ===== -->
+<section class="ch" id="ch9" data-titre="Arbres de décision">
+<div class="num">Chapitre 9</div>
+<h2>Les arbres de décision, la réhospitalisation à 30 jours</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Construire un arbre de décision, le lire comme une suite de règles, régler sa profondeur et traiter une classe minoritaire avec des poids.</p>
+<h3>Le sujet et les données</h3>
+<p>Les réhospitalisations dans les 30 jours suivant une sortie coûtent cher et signalent souvent une sortie trop précoce ou un suivi insuffisant. Un hôpital veut repérer, au moment de la sortie, les patients à risque pour organiser un appel de suivi. La base <code>sorties</code> contient 3 000 séjours fictifs, dont environ 20 % suivis d'une réhospitalisation.</p>
+<div class="bloc" data-id="m9setup" data-init="1"><div class="tete">Création de la base sorties (déjà exécuté au chargement)</div><textarea class="code">rng9 = np.random.default_rng(9)
+n9 = 3000
+sorties = pd.DataFrame({
+    "age": rng9.integers(20, 95, n9),
+    "duree_sejour": rng9.integers(1, 21, n9),
+    "sejours_annee": rng9.poisson(0.8, n9),        # séjours dans les 12 derniers mois
+    "comorbidites": rng9.poisson(1.5, n9),
+    "sortie_weekend": rng9.binomial(1, 0.25, n9),
+    "vit_seul": rng9.binomial(1, 0.3, n9),
+})
+z9 = (-3.4 + 0.02 * (sorties["age"] - 60) + 0.07 * sorties["duree_sejour"] + 0.55 * sorties["sejours_annee"]
+      + 0.3 * sorties["comorbidites"] + 0.4 * sorties["vit_seul"] + 0.6 * (sorties["sejours_annee"] &gt;= 2))
+sorties["rehospit"] = rng9.binomial(1, 1 / (1 + np.exp(-z9)))
+sorties["rehospit"].mean()</textarea></div>
+<h3>Un arbre lisible</h3>
+<p>Un arbre pose une question à chaque nœud (« le patient a-t-il eu au moins deux séjours cette année ? ») et range les patients à gauche ou à droite. Chaque feuille donne une probabilité de réhospitalisation. Avec une profondeur de 3, l'arbre se lit comme une grille de décision qu'un médecin peut appliquer sans ordinateur.</p>
+<div class="bloc" data-id="m9a"><div class="tete">Les règles de l'arbre</div><textarea class="code">from sklearn.tree import DecisionTreeClassifier, export_text
+Xs = sorties.drop(columns="rehospit"); ys = sorties["rehospit"]
+Xs_app, Xs_test, ys_app, ys_test = train_test_split(Xs, ys, test_size=0.3, random_state=0, stratify=ys)
+arbre = DecisionTreeClassifier(max_depth=3, min_samples_leaf=50, random_state=0).fit(Xs_app, ys_app)
+print(export_text(arbre, feature_names=list(Xs.columns), show_weights=False))
+print("AUC en test", round(roc_auc_score(ys_test, arbre.predict_proba(Xs_test)[:, 1]), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> L'arbre sépare d'abord les patients selon le nombre de séjours dans l'année, puis selon les comorbidités et l'âge. Au seuil de 0,5, presque toutes les feuilles prédisent « pas de réhospitalisation », car le risque y reste inférieur à 50 %. L'AUC de 0,644 montre pourtant que l'arbre classe les patients mieux que le hasard.</div>
+<div class="bloc" data-id="m9b" data-plot="1"><div class="tete">Dessiner l'arbre</div><textarea class="code">from sklearn.tree import plot_tree
+plt.figure(figsize=(14, 6))
+plot_tree(arbre, feature_names=list(Xs.columns), class_names=["non", "réhospit."],
+          filled=True, rounded=True, fontsize=8, proportion=True)
+plt.title("Arbre de décision, réhospitalisation à 30 jours")</textarea></div>
+<h3>La classe minoritaire</h3>
+<p>Avec 20 % de réhospitalisations, un arbre qui prédit toujours « non » a raison 80 fois sur 100. Au seuil de 0,5, il repère alors très peu de cas. L'argument <code>class_weight="balanced"</code> donne plus de poids aux réhospitalisations pendant l'apprentissage, ce qui augmente la sensibilité.</p>
+<div class="bloc" data-id="m9c"><div class="tete">class_weight="balanced"</div><textarea class="code">for poids in [None, "balanced"]:
+    a = DecisionTreeClassifier(max_depth=4, min_samples_leaf=50, class_weight=poids, random_state=0).fit(Xs_app, ys_app)
+    p = a.predict(Xs_test)
+    print("poids", poids, "sensibilité", round(recall_score(ys_test, p), 3),
+          "patients signalés", int(p.sum()), "sur", len(p))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Sans pondération, l'arbre ne repère que 4,5 % des réhospitalisations. Avec class_weight="balanced", il en repère 72,6 %, mais il signale 493 patients sur 900. L'hôpital devra choisir entre ces extrêmes selon ses capacités de suivi.</div>
+<h3>Discussion et limites</h3>
+<p>L'arbre retrouve les deux facteurs les plus forts de la simulation, le nombre de séjours récents et les comorbidités, et donne des règles faciles à expliquer. Sa faiblesse est l'instabilité. Un léger changement des données peut produire un arbre très différent, et sa performance plafonne vite. Les forêts aléatoires du chapitre suivant corrigent ces deux défauts, au prix de la lisibilité.</p>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm9" data-ok="c"><p class="q">À quoi sert min_samples_leaf=50 ?</p><div class="rep"><button data-r="a">À limiter l'arbre à 50 nœuds</button><button data-r="b">À utiliser 50 variables</button><button data-r="c">À interdire les feuilles de moins de 50 patients, ce qui limite le surapprentissage</button></div><p class="expl" hidden>Une feuille trop petite reflète des cas particuliers. Imposer un minimum de patients par feuille rend les règles plus générales.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm9a" data-x="Un arbre plus profond capte plus d'interactions, mais au-delà d'une certaine profondeur il commence à surapprendre et l'AUC en test cesse de progresser." data-sol="a = DecisionTreeClassifier(max_depth=5, min_samples_leaf=50, random_state=0).fit(Xs_app, ys_app)
+resultat = round(roc_auc_score(ys_test, a.predict_proba(Xs_test)[:, 1]), 3)"><div class="enonce"><h4><span>Exercice 9.1</span> Un arbre plus profond</h4><p>Entraîne un arbre de profondeur 5 avec <code>min_samples_leaf=50</code> et <code>random_state=0</code>, puis range dans <code>resultat</code> son AUC en test, arrondie à trois décimales.</p></div><textarea class="code">a = DecisionTreeClassifier(max_depth=5, min_samples_leaf=50, random_state=0).fit(Xs_app, ys_app)
+resultat = </textarea><div class="indice" hidden>roc_auc_score(ys_test, a.predict_proba(Xs_test)[:, 1]), arrondi à 3 décimales.</div></div>
+<div class="bloc ex" data-id="xm9b" data-x="feature_importances_ mesure la contribution de chaque variable aux découpages de l'arbre. La variable la plus importante est celle qui sépare le mieux les patients." data-sol="imp = pd.Series(arbre.feature_importances_, index=Xs.columns)
+resultat = imp.idxmax()"><div class="enonce"><h4><span>Exercice 9.2</span> La variable la plus importante</h4><p>Range dans <code>resultat</code> le nom de la variable la plus importante de <code>arbre</code>, d'après <code>feature_importances_</code>.</p></div><textarea class="code">imp = pd.Series(arbre.feature_importances_, index=Xs.columns)
+resultat = </textarea><div class="indice" hidden>imp.idxmax() renvoie le nom de la valeur maximale.</div></div>
+</section>
+
+<!-- ===== Chapitre 10 ===== -->
+<section class="ch" id="ch10" data-titre="Forêts aléatoires">
+<div class="num">Chapitre 10</div>
+<h2>Les forêts aléatoires, dépister le diabète</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Comprendre comment une forêt combine des centaines d'arbres, l'entraîner, régler ses hyperparamètres et mesurer l'importance des variables par permutation.</p>
+<h3>Le sujet et les données</h3>
+<p>Un programme de dépistage du diabète de type 2 dans des centres de santé ne dispose que de mesures simples, sans analyse de laboratoire poussée. Peut-on repérer les personnes à orienter vers un test de confirmation ? La base <code>diabete</code> contient 2 500 adultes fictifs, avec un lien non linéaire entre l'IMC, la glycémie et le risque. On verra si les arbres en tirent un avantage sur un modèle linéaire.</p>
+<div class="bloc" data-id="m10setup" data-init="1"><div class="tete">Création de la base diabete (déjà exécuté au chargement)</div><textarea class="code">rng10 = np.random.default_rng(10)
+n10 = 2500
+diabete = pd.DataFrame({
+    "age": rng10.integers(25, 80, n10),
+    "imc": np.round(rng10.normal(26, 5, n10), 1),
+    "tour_taille": np.round(rng10.normal(90, 13, n10)),
+    "tension_sys": np.round(rng10.normal(130, 18, n10)),
+    "antecedent_familial": rng10.binomial(1, 0.3, n10),
+    "activite_physique": rng10.binomial(1, 0.4, n10),
+    "glycemie_capillaire": np.round(rng10.normal(1.0, 0.18, n10), 2),   # g/l, à jeun
+})
+z10 = (-4 + 0.03 * (diabete["age"] - 50) + 0.25 * np.maximum(diabete["imc"] - 28, 0)
+       + 0.04 * np.maximum(diabete["tour_taille"] - 95, 0) + 0.8 * diabete["antecedent_familial"]
+       - 0.5 * diabete["activite_physique"] + 6 * np.maximum(diabete["glycemie_capillaire"] - 1.05, 0))
+diabete["diabete"] = rng10.binomial(1, 1 / (1 + np.exp(-z10)))
+diabete["diabete"].mean()</textarea></div>
+<h3>Le principe de la forêt</h3>
+<p>Une forêt aléatoire entraîne des centaines d'arbres, chacun sur un échantillon tiré au hasard avec remise et en ne regardant qu'une partie des variables à chaque découpage. Chaque arbre surapprend un peu, mais leurs erreurs diffèrent, et la moyenne de leurs votes est bien plus stable que n'importe quel arbre seul. C'est la sagesse des foules appliquée aux modèles.</p>
+<div class="bloc" data-id="m10a"><div class="tete">RandomForestClassifier contre logit et arbre</div><textarea class="code">from sklearn.ensemble import RandomForestClassifier
+Xb = diabete.drop(columns="diabete"); yb = diabete["diabete"]
+Xb_app, Xb_test, yb_app, yb_test = train_test_split(Xb, yb, test_size=0.3, random_state=0, stratify=yb)
+modeles = {
+    "Logit": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+    "Arbre": DecisionTreeClassifier(max_depth=4, random_state=0),
+    "Forêt": RandomForestClassifier(n_estimators=300, min_samples_leaf=5, random_state=0, n_jobs=1),
+}
+for nom, m in modeles.items():
+    m.fit(Xb_app, yb_app)
+    print(nom, "AUC en test", round(roc_auc_score(yb_test, m.predict_proba(Xb_test)[:, 1]), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Le logit obtient l'AUC la plus haute (0,856), devant la forêt (0,842) et loin devant l'arbre seul (0,723). Les effets non linéaires simulés restent assez réguliers pour qu'un modèle linéaire les approche bien. La forêt améliore nettement l'arbre, sans dépasser le modèle le plus simple.</div>
+<h3>Régler la forêt</h3>
+<p>Les hyperparamètres les plus utiles sont le nombre d'arbres (<code>n_estimators</code>, plus il y en a mieux c'est, jusqu'à un plateau), le nombre de variables tirées à chaque découpage (<code>max_features</code>) et la taille minimale des feuilles (<code>min_samples_leaf</code>). Une petite grille suffit souvent.</p>
+<div class="bloc" data-id="m10b"><div class="tete">GridSearchCV sur la forêt</div><textarea class="code">grille = {"max_features": ["sqrt", 0.6], "min_samples_leaf": [2, 10]}
+rech = GridSearchCV(RandomForestClassifier(n_estimators=80, random_state=0, n_jobs=1),
+                    grille, cv=3, scoring="roc_auc")
+rech.fit(Xb_app, yb_app)
+print("Meilleurs réglages", rech.best_params_)
+print("AUC en test", round(roc_auc_score(yb_test, rech.predict_proba(Xb_test)[:, 1]), 3))</textarea></div>
+<h3>L'importance des variables par permutation</h3>
+<p>Pour savoir quelles variables comptent, on mélange au hasard les valeurs d'une variable dans la base de test et on mesure la baisse de l'AUC. Une variable dont le mélange fait chuter l'AUC est utile à la prédiction. Cette mesure, calculée sur le test, est plus fiable que l'importance interne de la forêt, qui favorise les variables à nombreuses valeurs.</p>
+<div class="bloc" data-id="m10c"><div class="tete">permutation_importance</div><textarea class="code">from sklearn.inspection import permutation_importance
+foret = modeles["Forêt"]
+pi = permutation_importance(foret, Xb_test, yb_test, scoring="roc_auc", n_repeats=5, random_state=0, n_jobs=1)
+print(pd.Series(pi.importances_mean, index=Xb.columns).round(4).sort_values(ascending=False))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> La glycémie capillaire et l'IMC dominent. Mélanger la glycémie fait perdre 0,137 point d'AUC, l'IMC 0,098. Le tour de taille compte peu, car il apporte une information proche de celle de l'IMC, et la forêt s'appuie sur l'une ou l'autre.</div>
+<h3>Discussion et limites</h3>
+<p>Sur ces données, la forêt ne dépasse pas le logit. Elle reste utile quand les interactions sont nombreuses et mal connues, et elle demande peu de préparation. Un modèle de dépistage se juge sur sa capacité à orienter les bonnes personnes vers un test de confirmation, pas sur son AUC seule. Il faudrait fixer un seuil selon la capacité des laboratoires et le coût d'un diagnostic manqué. Les données sont ici simulées. Sur une vraie population, le modèle devrait être validé sur un autre centre ou une autre année que ceux qui ont servi à l'entraîner, car un modèle de santé perd souvent en performance quand la population change.</p>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm10" data-ok="b"><p class="q">Pourquoi une forêt est-elle plus stable qu'un arbre seul ?</p><div class="rep"><button data-r="a">Parce que ses arbres sont plus profonds</button><button data-r="b">Parce qu'elle fait la moyenne de nombreux arbres aux erreurs différentes</button><button data-r="c">Parce qu'elle utilise toutes les variables à chaque découpage</button></div><p class="expl" hidden>Chaque arbre voit un échantillon et des variables différents. Leurs erreurs se compensent en partie quand on fait la moyenne de leurs votes.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm10a" data-x="Avec seulement 20 arbres, la forêt est moins stable qu'avec 300. L'écart d'AUC reste souvent faible, mais il grandit sur des données plus bruitées." data-sol="f = RandomForestClassifier(n_estimators=20, min_samples_leaf=5, random_state=0, n_jobs=1).fit(Xb_app, yb_app)
+resultat = round(roc_auc_score(yb_test, f.predict_proba(Xb_test)[:, 1]), 3)"><div class="enonce"><h4><span>Exercice 10.1</span> Une petite forêt</h4><p>Entraîne une forêt de 20 arbres (<code>min_samples_leaf=5</code>, <code>random_state=0</code>, <code>n_jobs=1</code>) et range dans <code>resultat</code> son AUC en test, arrondie à trois décimales.</p></div><textarea class="code">f = RandomForestClassifier(n_estimators=, min_samples_leaf=5, random_state=0, n_jobs=1).fit(Xb_app, yb_app)
+resultat = </textarea><div class="indice" hidden>n_estimators=20, puis roc_auc_score(yb_test, f.predict_proba(Xb_test)[:, 1]).</div></div>
+<div class="bloc ex" data-id="xm10b" data-x="La glycémie capillaire porte l'essentiel de l'information dans la simulation, comme dans la réalité clinique, où elle reste le premier indicateur du diabète." data-sol="resultat = pd.Series(pi.importances_mean, index=Xb.columns).idxmax()"><div class="enonce"><h4><span>Exercice 10.2</span> La variable décisive</h4><p>À partir de l'objet <code>pi</code> du bloc 10.5, range dans <code>resultat</code> le nom de la variable dont la permutation fait le plus baisser l'AUC.</p></div><textarea class="code">resultat = </textarea><div class="indice" hidden>pd.Series(pi.importances_mean, index=Xb.columns).idxmax().</div></div>
+</section>
+<!-- ===== Chapitre 11 ===== -->
+<section class="ch" id="ch11" data-titre="Gradient boosting">
+<div class="num">Chapitre 11</div>
+<h2>Le gradient boosting, repérer les gros consommateurs de soins</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Comprendre le principe du boosting, entraîner un modèle de gradient boosting, régler le taux d'apprentissage et le nombre d'itérations, et juger un modèle sur une classe rare avec la précision moyenne.</p>
+<h3>Le sujet et les données</h3>
+<p>Dans tous les systèmes de santé, une petite part des assurés concentre une grande part des dépenses. Les repérer tôt permet de leur proposer un suivi coordonné. La base <code>gros_conso</code> contient 4 000 assurés fictifs, dont environ 10 % sont des gros consommateurs. Les effets sont non linéaires et combinés, par exemple un âge élevé n'augmente fortement le risque qu'avec plusieurs maladies chroniques.</p>
+<div class="bloc" data-id="m11setup" data-init="1"><div class="tete">Création de la base gros_conso (déjà exécuté au chargement)</div><textarea class="code">rng11 = np.random.default_rng(11)
+n11 = 4000
+gros_conso = pd.DataFrame({
+    "age": rng11.integers(18, 95, n11),
+    "nb_chroniques": rng11.poisson(0.9, n11),
+    "consult_an_passe": rng11.poisson(5, n11),
+    "urgences_an_passe": rng11.poisson(0.4, n11),
+    "hospit_an_passe": rng11.binomial(1, 0.12, n11),
+    "medicaments_distincts": rng11.poisson(3, n11),
+    "precarite": rng11.binomial(1, 0.2, n11),
+})
+z11 = (-3.9 + 0.5 * gros_conso["nb_chroniques"] + 0.025 * np.maximum(gros_conso["age"] - 60, 0) * gros_conso["nb_chroniques"]
+       + 1.2 * gros_conso["hospit_an_passe"] + 0.45 * gros_conso["urgences_an_passe"]
+       + 0.12 * gros_conso["medicaments_distincts"] + 0.3 * gros_conso["precarite"])
+gros_conso["gros"] = rng11.binomial(1, 1 / (1 + np.exp(-z11)))
+gros_conso["gros"].mean()</textarea></div>
+<h3>Le principe du boosting</h3>
+<p>La forêt entraîne ses arbres indépendamment et fait la moyenne. Le boosting les entraîne l'un après l'autre. Chaque nouvel arbre, petit, se concentre sur les erreurs laissées par les précédents. Le taux d'apprentissage (<code>learning_rate</code>) règle la part de chaque arbre dans la prédiction finale. Un taux faible avec beaucoup d'arbres donne en général les meilleurs résultats. <code>HistGradientBoostingClassifier</code> est la version rapide de scikit-learn, inspirée de LightGBM.</p>
+<div class="bloc" data-id="m11a"><div class="tete">Boosting contre forêt et logit</div><textarea class="code">from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.metrics import average_precision_score
+Xg = gros_conso.drop(columns="gros"); yg = gros_conso["gros"]
+Xg_app, Xg_test, yg_app, yg_test = train_test_split(Xg, yg, test_size=0.3, random_state=0, stratify=yg)
+comparaison = {
+    "Logit": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
+    "Forêt": RandomForestClassifier(n_estimators=300, min_samples_leaf=5, random_state=0, n_jobs=1),
+    "Boosting": HistGradientBoostingClassifier(learning_rate=0.05, max_iter=300, random_state=0),
+}
+for nom, m in comparaison.items():
+    p = m.fit(Xg_app, yg_app).predict_proba(Xg_test)[:, 1]
+    print(nom, "AUC", round(roc_auc_score(yg_test, p), 3), "précision moyenne", round(average_precision_score(yg_test, p), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Sur ces données, le logit (AUC de 0,778) fait aussi bien que la forêt (0,765) et mieux que le boosting (0,732). Les trois modèles atteignent une précision moyenne proche de 0,40, quatre fois la part de gros consommateurs (0,10). Le boosting, réglé ici à la main, n'apporte rien.</div>
+<p>Avec une classe rare, la précision moyenne (average precision) complète l'AUC. Elle résume la courbe précision-rappel et pénalise davantage les fausses alertes. Sa valeur de référence n'est pas 0,5 mais la part de la classe rare, ici environ 0,10.</p>
+<h3>L'arrêt précoce</h3>
+<p>Trop d'itérations et le boosting finit par surapprendre. L'arrêt précoce met de côté une partie de la base d'apprentissage et arrête l'entraînement quand le score sur cette partie cesse de progresser. On obtient le bon nombre d'arbres sans le chercher à la main.</p>
+<div class="bloc" data-id="m11b"><div class="tete">early_stopping</div><textarea class="code">hgb = HistGradientBoostingClassifier(learning_rate=0.1, max_iter=1000, early_stopping=True,
+                                     validation_fraction=0.15, n_iter_no_change=20, random_state=0)
+hgb.fit(Xg_app, yg_app)
+print("Nombre d'itérations retenues", hgb.n_iter_)
+print("AUC en test", round(roc_auc_score(yg_test, hgb.predict_proba(Xg_test)[:, 1]), 3))</textarea></div>
+<h3>Cibler les 10 % les plus à risque</h3>
+<p>En pratique, un programme de suivi ne peut contacter qu'un nombre limité de personnes. La bonne question devient alors « parmi les 10 % d'assurés que le modèle classe les plus à risque, combien sont vraiment des gros consommateurs ? ». C'est la précision dans le décile supérieur.</p>
+<div class="bloc" data-id="m11c"><div class="tete">Précision dans le décile supérieur</div><textarea class="code">for nom, m in comparaison.items():
+    p = m.predict_proba(Xg_test)[:, 1]
+    seuil = np.quantile(p, 0.9)                      # 10 % les plus à risque
+    cible = p &gt;= seuil
+    print(nom, "part de gros consommateurs dans le décile supérieur", round(yg_test[cible].mean(), 3),
+          "contre", round(yg_test.mean(), 3), "en moyenne")</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Dans les 10 % d'assurés que le logit ou la forêt classent les plus à risque, 40,8 % sont de vrais gros consommateurs, quatre fois plus que la moyenne de 10,2 %. Un programme qui ne peut suivre que 10 % des assurés atteindrait donc quatre fois plus de personnes concernées qu'un tirage au hasard.</div>
+<h3>Discussion et limites</h3>
+<p>Sur des données réelles à effets combinés, le boosting et la forêt dépassent souvent le logit, car ils captent seuls les interactions que l'économètre devrait spécifier à la main. Ici, l'unique interaction simulée (âge et maladies chroniques) est trop faible pour leur donner l'avantage, et un boosting mal réglé fait moins bien qu'un logit. La leçon pratique est de toujours comparer à un modèle simple avant d'adopter un modèle lourd. Pour un programme réel, le gain de quelques points d'AUC doit être mis en regard de la perte de lisibilité, surtout quand il faut justifier auprès des assurés pourquoi ils ont été sélectionnés.</p>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm11" data-ok="a"><p class="q">Quelle est la différence entre une forêt et le boosting ?</p><div class="rep"><button data-r="a">La forêt entraîne ses arbres indépendamment, le boosting les entraîne l'un après l'autre pour corriger les erreurs</button><button data-r="b">Le boosting n'utilise qu'un seul arbre</button><button data-r="c">La forêt ne fonctionne qu'en régression</button></div><p class="expl" hidden>La forêt fait la moyenne d'arbres indépendants. Le boosting construit une suite d'arbres, chacun corrigeant les erreurs des précédents.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm11a" data-x="La précision moyenne se compare à la part de la classe rare (environ 0,10), pas à 0,5. Une valeur trois ou quatre fois supérieure indique un modèle utile." data-sol="m = HistGradientBoostingClassifier(learning_rate=0.05, max_iter=200, random_state=0).fit(Xg_app, yg_app)
+resultat = round(average_precision_score(yg_test, m.predict_proba(Xg_test)[:, 1]), 3)"><div class="enonce"><h4><span>Exercice 11.1</span> La précision moyenne du boosting</h4><p>Entraîne un <code>HistGradientBoostingClassifier(learning_rate=0.05, max_iter=200, random_state=0)</code> et range dans <code>resultat</code> sa précision moyenne en test, arrondie à trois décimales.</p></div><textarea class="code">m = HistGradientBoostingClassifier(learning_rate=0.05, max_iter=200, random_state=0).fit(Xg_app, yg_app)
+resultat = </textarea><div class="indice" hidden>average_precision_score(yg_test, m.predict_proba(Xg_test)[:, 1]), arrondi à 3 décimales.</div></div>
+<div class="bloc ex" data-id="xm11b" data-x="La part de gros consommateurs dans la base de test sert de référence. Un modèle utile fait nettement mieux dans son décile supérieur." data-sol="resultat = round(yg_test.mean(), 3)"><div class="enonce"><h4><span>Exercice 11.2</span> La référence</h4><p>Range dans <code>resultat</code> la part de gros consommateurs dans la base de test, arrondie à trois décimales.</p></div><textarea class="code">resultat = </textarea><div class="indice" hidden>round(yg_test.mean(), 3).</div></div>
+</section>
+
+<!-- ===== Chapitre 12 ===== -->
+<section class="ch" id="ch12" data-titre="k voisins et SVM">
+<div class="num">Chapitre 12</div>
+<h2>Les k plus proches voisins et les SVM, classer le risque cardiovasculaire</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Comprendre deux méthodes fondées sur la géométrie des données, voir pourquoi elles exigent des variables standardisées et régler leurs hyperparamètres.</p>
+<h3>Le sujet et les données</h3>
+<p>Un médecin généraliste veut une aide pour classer ses patients selon leur risque cardiovasculaire à partir de quelques mesures de consultation. La base <code>cardio</code> contient 1 500 patients fictifs, avec l'âge, la tension, le cholestérol, le tabac, le diabète et une étiquette de risque élevé, qui concerne une majorité de ces patients suivis pour leur tension.</p>
+<div class="bloc" data-id="m12setup" data-init="1"><div class="tete">Création de la base cardio (déjà exécuté au chargement)</div><textarea class="code">rng12 = np.random.default_rng(12)
+n12 = 1500
+cardio = pd.DataFrame({
+    "age": rng12.integers(30, 80, n12),
+    "tension_sys": np.round(rng12.normal(135, 20, n12)),
+    "cholesterol": np.round(rng12.normal(2.1, 0.45, n12), 2),   # g/l
+    "fumeur": rng12.binomial(1, 0.25, n12),
+    "diabete": rng12.binomial(1, 0.12, n12),
+})
+z12 = (-9 + 0.08 * cardio["age"] + 0.025 * cardio["tension_sys"] + 0.9 * cardio["cholesterol"]
+       + 0.8 * cardio["fumeur"] + 0.7 * cardio["diabete"])
+cardio["risque_eleve"] = rng12.binomial(1, 1 / (1 + np.exp(-z12)))
+cardio["risque_eleve"].mean()</textarea></div>
+<h3>Les k plus proches voisins</h3>
+<p>Pour classer un nouveau patient, la méthode cherche les k patients les plus proches dans la base d'apprentissage et retient la classe majoritaire parmi eux. Elle ne construit aucun modèle, elle se souvient des exemples. Sa notion de proximité dépend des unités. Sans standardisation, une différence de 20 mmHg de tension pèse bien plus qu'une différence de 0,5 g/l de cholestérol, ce qui n'a aucun sens clinique.</p>
+<div class="bloc" data-id="m12a"><div class="tete">KNeighborsClassifier, avec et sans standardisation</div><textarea class="code">from sklearn.neighbors import KNeighborsClassifier
+Xk = cardio.drop(columns="risque_eleve"); yk = cardio["risque_eleve"]
+Xk_app, Xk_test, yk_app, yk_test = train_test_split(Xk, yk, test_size=0.3, random_state=0, stratify=yk)
+brut = KNeighborsClassifier(n_neighbors=15).fit(Xk_app, yk_app)
+std_knn = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=15)).fit(Xk_app, yk_app)
+print("Sans standardisation, AUC", round(roc_auc_score(yk_test, brut.predict_proba(Xk_test)[:, 1]), 3))
+print("Avec standardisation, AUC", round(roc_auc_score(yk_test, std_knn.predict_proba(Xk_test)[:, 1]), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Standardiser fait passer l'AUC des k voisins de 0,754 à 0,801. Sans standardisation, la tension, mesurée en dizaines de mmHg, domine le calcul des distances au détriment du cholestérol, mesuré en g/l.</div>
+<h3>Choisir k</h3>
+<p>Un k petit suit les données de près et surapprend. Un k grand lisse trop. La validation croisée choisit le bon compromis.</p>
+<div class="bloc" data-id="m12b" data-plot="1"><div class="tete">Le score selon k</div><textarea class="code">ks = [1, 3, 5, 9, 15, 25, 41, 61]
+scores_k = [cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=k)),
+                            Xk_app, yk_app, cv=5, scoring="roc_auc").mean() for k in ks]
+plt.plot(ks, scores_k, "o-", color="#8f2d2d", lw=2)
+plt.xlabel("Nombre de voisins k"); plt.ylabel("AUC en validation croisée")
+plt.title("Trop peu de voisins, le modèle surapprend")
+print("Meilleur k", ks[int(np.argmax(scores_k))], "AUC", round(max(scores_k), 3))</textarea></div>
+<h3>Les machines à vecteurs de support</h3>
+<p>Une SVM cherche la frontière qui sépare les deux classes avec la plus grande marge. Le noyau RBF lui permet de tracer des frontières courbes. Deux hyperparamètres comptent, <code>C</code>, qui règle la tolérance aux erreurs, et <code>gamma</code>, qui règle la souplesse de la frontière. L'option <code>probability=True</code> fournit des probabilités, au prix d'un calcul plus long.</p>
+<div class="bloc" data-id="m12c"><div class="tete">SVC avec noyau RBF</div><textarea class="code">from sklearn.svm import SVC
+svm = make_pipeline(StandardScaler(), SVC(kernel="rbf", C=1, gamma="scale", probability=True, random_state=0))
+svm.fit(Xk_app, yk_app)
+logit_c = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(Xk_app, yk_app)
+for nom, m in [("SVM", svm), ("k voisins", std_knn), ("Logit", logit_c)]:
+    print(nom, "AUC", round(roc_auc_score(yk_test, m.predict_proba(Xk_test)[:, 1]), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Le logit (0,835) devance la SVM (0,817) et les k voisins (0,801). Le risque a été simulé avec une forme logistique, et le modèle qui correspond à la vraie forme l'emporte.</div>
+<h3>Discussion et limites</h3>
+<p>Ici, le risque a été simulé comme une fonction logistique des mesures. Le logit, qui correspond exactement à la vraie forme, fait donc au moins aussi bien que les méthodes plus souples. C'est une leçon utile. Une méthode plus sophistiquée n'apporte rien quand la relation est simple, et elle coûte en lisibilité. Les k voisins et les SVM gardent leur intérêt sur des frontières irrégulières et des données de dimension modérée, mais ils deviennent lents sur de très grandes bases.</p>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm12" data-ok="b"><p class="q">Pourquoi standardiser les variables avant les k plus proches voisins ?</p><div class="rep"><button data-r="a">Pour accélérer le calcul</button><button data-r="b">Parce que la distance entre patients dépend sinon des unités de mesure</button><button data-r="c">Parce que la méthode refuse les nombres négatifs</button></div><p class="expl" hidden>La distance additionne des écarts mesurés dans des unités différentes. Sans standardisation, la variable aux plus grands nombres écrase les autres.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm12a" data-x="Avec un seul voisin, le modèle recopie l'étiquette du patient le plus proche, bruit compris. L'AUC chute, signe de surapprentissage." data-sol="m = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=1)).fit(Xk_app, yk_app)
+resultat = round(roc_auc_score(yk_test, m.predict_proba(Xk_test)[:, 1]), 3)"><div class="enonce"><h4><span>Exercice 12.1</span> Un seul voisin</h4><p>Entraîne un pipeline standardisation et k voisins avec <code>n_neighbors=1</code>, puis range dans <code>resultat</code> son AUC en test, arrondie à trois décimales.</p></div><textarea class="code">m = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=)).fit(Xk_app, yk_app)
+resultat = </textarea><div class="indice" hidden>n_neighbors=1, puis roc_auc_score(yk_test, m.predict_proba(Xk_test)[:, 1]).</div></div>
+</section>
+
+<!-- ===== Chapitre 13 ===== -->
+<section class="ch" id="ch13" data-titre="Classification non supervisée">
+<div class="num">Chapitre 13</div>
+<h2>La classification non supervisée, des profils de patients</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Regrouper des patients sans variable cible avec les k-moyennes, choisir le nombre de groupes, décrire les profils obtenus et les représenter avec une analyse en composantes principales.</p>
+<h3>Le sujet et les données</h3>
+<p>Une caisse veut adapter ses actions de prévention à différents types d'usagers du système de soins. Elle ne connaît pas ces types à l'avance. La base <code>usages</code> décrit 1 200 assurés fictifs par leurs recours annuels aux soins. La simulation contient quatre profils cachés, que la méthode devra retrouver sans les connaître.</p>
+<div class="bloc" data-id="m13setup" data-init="1"><div class="tete">Création de la base usages (déjà exécuté au chargement)</div><textarea class="code">rng13 = np.random.default_rng(13)
+profils_vrais = rng13.choice(4, 1200, p=[0.45, 0.25, 0.18, 0.12])
+moyennes = np.array([[2, 0.3, 0.1, 3, 0.02],      # usagers occasionnels
+                     [6, 2.5, 0.3, 12, 0.08],     # malades chroniques suivis
+                     [3, 0.5, 2.5, 5, 0.15],      # recours aux urgences
+                     [9, 4, 1.2, 25, 0.6]])       # parcours lourds
+usages = pd.DataFrame(np.abs(rng13.normal(moyennes[profils_vrais], moyennes[profils_vrais] * 0.35 + 0.2)).round(1),
+                      columns=["generaliste", "specialiste", "urgences", "pharmacie", "hospitalisations"])
+usages.describe().round(1)</textarea></div>
+<h3>Les k-moyennes</h3>
+<p>L'algorithme place k centres au hasard, affecte chaque patient au centre le plus proche, recalcule les centres, et recommence jusqu'à stabilité. Comme toute méthode fondée sur des distances, il exige des variables standardisées. On fixe le nombre de groupes à l'avance.</p>
+<div class="bloc" data-id="m13a"><div class="tete">KMeans à 4 groupes</div><textarea class="code">from sklearn.cluster import KMeans
+U = StandardScaler().fit_transform(usages)
+km = KMeans(n_clusters=4, n_init=10, random_state=0).fit(U)
+usages["groupe"] = km.labels_
+print(usages["groupe"].value_counts().sort_index())
+print(usages.groupby("groupe").mean().round(1))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Les quatre groupes retrouvent les profils simulés. Le groupe 0 (583 assurés) recourt peu aux soins. Le groupe 3 se distingue par les urgences (2,8 passages par an). Le groupe 2 correspond aux malades chroniques suivis en ville, et le groupe 1 (105 assurés) aux parcours lourds, avec près de 27 délivrances en pharmacie par an.</div>
+<h3>Choisir le nombre de groupes</h3>
+<p>Deux repères aident. L'inertie, la somme des distances des patients à leur centre, baisse toujours quand k augmente, mais de moins en moins. On cherche un « coude ». Le score de silhouette, entre -1 et 1, mesure si chaque patient est plus proche de son groupe que du groupe voisin. On retient le k qui le maximise, sans oublier que des groupes doivent surtout être interprétables.</p>
+<div class="bloc" data-id="m13b"><div class="tete">Inertie et silhouette</div><textarea class="code">from sklearn.metrics import silhouette_score
+for k in range(2, 8):
+    m = KMeans(n_clusters=k, n_init=10, random_state=0).fit(U)
+    print("k =", k, "inertie", round(m.inertia_), "silhouette", round(silhouette_score(U, m.labels_), 3))</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> L'inertie baisse toujours avec k, avec un coude net à k = 4. Le score de silhouette est maximal à k = 4 (0,458), ce qui confirme le nombre de profils simulés.</div>
+<h3>Représenter les groupes avec l'ACP</h3>
+<p>Cinq variables ne se dessinent pas sur un écran. L'analyse en composantes principales (ACP) résume l'information en deux axes, combinaisons des variables d'origine qui conservent le plus de variance possible. On peut alors dessiner les patients et leurs groupes.</p>
+<div class="bloc" data-id="m13c" data-plot="1"><div class="tete">PCA et nuage des groupes</div><textarea class="code">from sklearn.decomposition import PCA
+acp = PCA(n_components=2).fit(U)
+coords = acp.transform(U)
+print("Part de variance conservée par les deux axes", round(acp.explained_variance_ratio_.sum(), 3))
+couleurs = np.array(["#1d5aa0", "#8f2d2d", "#1b8a4b", "#d98a00"])
+plt.scatter(coords[:, 0], coords[:, 1], c=couleurs[usages["groupe"]], s=12, alpha=0.6)
+plt.xlabel("Axe 1"); plt.ylabel("Axe 2"); plt.title("Les quatre profils d'usagers dans le plan de l'ACP")</textarea></div>
+<h3>Discussion et limites</h3>
+<p>Les groupes obtenus ne sont pas une vérité, ils dépendent des variables choisies, de leur échelle et du nombre de groupes demandé. Leur valeur se juge à leur utilité, ici la possibilité d'adapter une action de prévention à chaque profil. Sur des données réelles, on vérifie que les groupes restent stables quand on change la graine aléatoire ou qu'on retire une partie des données, et on les nomme à partir de leurs moyennes, avec des professionnels de santé.</p>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm13" data-ok="c"><p class="q">Que mesure le score de silhouette ?</p><div class="rep"><button data-r="a">La part de variance expliquée par l'ACP</button><button data-r="b">Le taux de bonnes prédictions des groupes</button><button data-r="c">Si chaque patient est plus proche de son groupe que du groupe voisin</button></div><p class="expl" hidden>La silhouette compare la distance d'un point à son groupe et au groupe le plus proche. Proche de 1, les groupes sont bien séparés.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm13a" data-x="Le score de silhouette compare la cohésion des groupes à leur séparation. Le comparer pour plusieurs valeurs de k aide à choisir le nombre de profils." data-sol="m = KMeans(n_clusters=3, n_init=10, random_state=0).fit(U)
+resultat = round(silhouette_score(U, m.labels_), 3)"><div class="enonce"><h4><span>Exercice 13.1</span> La silhouette à trois groupes</h4><p>Applique les k-moyennes à <code>U</code> avec 3 groupes (<code>n_init=10</code>, <code>random_state=0</code>) et range dans <code>resultat</code> le score de silhouette, arrondi à trois décimales.</p></div><textarea class="code">m = KMeans(n_clusters=3, n_init=10, random_state=0).fit(U)
+resultat = </textarea><div class="indice" hidden>round(silhouette_score(U, m.labels_), 3).</div></div>
+</section>
+
+<!-- ===== Chapitre 14 ===== -->
+<section class="ch" id="ch14" data-dep="ch6" data-titre="Interpréter et juger">
+<div class="num">Chapitre 14</div>
+<h2>Interpréter et juger un modèle</h2>
+<h3>Objectifs du chapitre</h3>
+<p>Comparer plusieurs modèles sur une même base, expliquer leurs prédictions, vérifier leur calibration, contrôler leur équité entre groupes de population et garder en tête la différence entre prédire et expliquer une causalité.</p>
+<h3>Comparer les modèles sur une même base</h3>
+<p>On reprend la base <code>patients</code> et on compare quatre modèles par validation croisée sur la base d'apprentissage, puis une seule fois en test. Le choix ne se fait pas sur le seul score. Un écart d'un point d'AUC justifie rarement de passer d'un logit lisible à une boîte noire.</p>
+<div class="bloc" data-id="m14a"><div class="tete">Quatre modèles, une même préparation</div><textarea class="code">candidats = {
+    "Logit": LogisticRegression(max_iter=1000),
+    "Arbre": DecisionTreeClassifier(max_depth=4, min_samples_leaf=30, random_state=0),
+    "Forêt": RandomForestClassifier(n_estimators=100, min_samples_leaf=10, random_state=0, n_jobs=1),
+    "Boosting": HistGradientBoostingClassifier(learning_rate=0.05, max_iter=150, random_state=0),
+}
+resultats = []
+for nom, modele in candidats.items():
+    p = Pipeline([("prep", preparation), ("modele", modele)])
+    cv = cross_val_score(p, Xc_app, yc_app, cv=5, scoring="roc_auc").mean()
+    test = roc_auc_score(yc_test, p.fit(Xc_app, yc_app).predict_proba(Xc_test)[:, 1])
+    resultats.append((nom, round(cv, 3), round(test, 3)))
+pd.DataFrame(resultats, columns=["modèle", "AUC validation croisée", "AUC test"])</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Le logit obtient la meilleure AUC, en validation croisée (0,681) comme en test (0,660). La forêt suit, l'arbre et le boosting ferment la marche. Les données ont été simulées avec une forme logistique, et la leçon vaut pour la réalité, un modèle plus complexe n'est pas automatiquement meilleur.</div>
+<h3>La calibration</h3>
+<p>Un modèle bien calibré annonce 30 % de risque à des patients dont 30 % renoncent vraiment. C'est indispensable quand la probabilité sert à décider ou à informer un patient. On regroupe les patients par tranche de probabilité prédite et on compare la moyenne prédite à la fréquence observée.</p>
+<div class="bloc" data-id="m14b" data-plot="1"><div class="tete">Courbe de calibration</div><textarea class="code">from sklearn.calibration import calibration_curve
+plt.plot([0, 1], [0, 1], "--", color="grey", label="Calibration parfaite")
+for nom in ["Logit", "Forêt"]:
+    p = Pipeline([("prep", preparation), ("modele", candidats[nom])]).fit(Xc_app, yc_app)
+    obs, pred = calibration_curve(yc_test, p.predict_proba(Xc_test)[:, 1], n_bins=8)
+    plt.plot(pred, obs, "o-", lw=2, label=nom)
+plt.xlabel("Probabilité prédite"); plt.ylabel("Fréquence observée"); plt.legend()
+plt.title("Les probabilités annoncées sont-elles justes ?")</textarea></div>
+<h3>L'équité entre groupes</h3>
+<p>Un modèle peut être bon en moyenne et moins bon pour un groupe de population. Si le programme d'accompagnement repère moins bien les renonçants d'une région, il creuse les inégalités qu'il prétend réduire. On vérifie donc la sensibilité et le taux de patients signalés par groupe.</p>
+<div class="bloc" data-id="m14c"><div class="tete">Sensibilité par région</div><textarea class="code">pl = Pipeline([("prep", preparation), ("modele", LogisticRegression(max_iter=1000))]).fit(Xc_app, yc_app)
+d = Xc_test.copy()
+d["reel"] = yc_test.values
+d["signale"] = (pl.predict_proba(Xc_test)[:, 1] &gt;= 0.4).astype(int)
+par_region = d.groupby("region").apply(lambda g: pd.Series({
+    "effectif": len(g),
+    "taux_renoncement": round(g["reel"].mean(), 3),
+    "sensibilite": round(g.loc[g["reel"] == 1, "signale"].mean(), 3),
+    "part_signalee": round(g["signale"].mean(), 3)}), include_groups=False)
+par_region</textarea></div>
+<div class="note lecture"><strong>Lecture des résultats.</strong> Le taux de renoncement varie peu entre régions, mais la sensibilité du modèle varie beaucoup, de 30 % à Lomé à 77 % à Kara. Les renonçants de Lomé sont donc moins bien repérés. Les effectifs par région sont faibles (de 72 à 103 patients en test), et une partie de ces écarts relève du hasard, mais c'est exactement le type de contrôle à faire avant de déployer un modèle.</div>
+<h3>Prédire n'est pas expliquer</h3>
+<p>L'importance d'une variable dans un modèle prédictif dit qu'elle aide à prédire, pas qu'agir sur elle changerait le résultat. La distance au centre de santé prédit le renoncement, mais construire un centre ne réduira le renoncement que si la distance en est vraiment la cause, et non un indicateur de pauvreté ou d'isolement. Pour répondre à une question causale, il faut revenir aux méthodes de l'économètre (expériences, variables instrumentales, doubles différences, appariement), que le machine learning peut aider à estimer mais ne remplace pas.</p>
+<div class="note"><strong>Pour aller plus loin.</strong> Les valeurs de Shapley (package <code>shap</code> sur ton ordinateur) expliquent chaque prédiction individuelle, patient par patient. Le « double machine learning » (package <code>DoubleML</code>) combine machine learning et inférence causale pour estimer un effet en contrôlant de nombreuses variables. Les deux sont de bons prolongements pour un économiste de la santé.</div>
+<h3>Petit quiz</h3>
+<div class="qcm" data-id="qm14" data-ok="b"><p class="q">La distance au centre de santé est la variable la plus importante d'un modèle de renoncement. On peut en conclure…</p><div class="rep"><button data-r="a">que construire des centres réduira le renoncement de cette ampleur</button><button data-r="b">qu'elle aide à prédire le renoncement, sans que cela prouve un effet causal</button><button data-r="c">que les autres variables sont inutiles</button></div><p class="expl" hidden>L'importance prédictive ne dit rien de la causalité. La distance peut refléter d'autres facteurs, comme la pauvreté ou l'isolement.</p></div>
+<h3>Exercices</h3>
+<div class="bloc ex" data-id="xm14a" data-x="Le score de Brier est l'écart quadratique moyen entre probabilités prédites et résultats observés. Plus il est faible, plus les probabilités sont justes, ce qui combine calibration et discrimination." data-sol="from sklearn.metrics import brier_score_loss
+resultat = round(brier_score_loss(yc_test, pl.predict_proba(Xc_test)[:, 1]), 4)"><div class="enonce"><h4><span>Exercice 14.1</span> Le score de Brier</h4><p>Avec <code>brier_score_loss</code> de <code>sklearn.metrics</code>, range dans <code>resultat</code> le score de Brier du pipeline <code>pl</code> sur la base de test, arrondi à quatre décimales.</p></div><textarea class="code">from sklearn.metrics import brier_score_loss
+resultat = </textarea><div class="indice" hidden>brier_score_loss(yc_test, pl.predict_proba(Xc_test)[:, 1]), arrondi à 4 décimales.</div></div>
+<div class="bloc ex" data-id="xm14b" data-x="Comparer la part de patients signalés entre groupes est un premier contrôle d'équité. Un écart fort peut refléter des risques réellement différents, ou un biais du modèle, à examiner." data-sol="resultat = round(d.loc[d[&quot;sexe&quot;] == &quot;F&quot;, &quot;signale&quot;].mean(), 3)"><div class="enonce"><h4><span>Exercice 14.2</span> La part de femmes signalées</h4><p>À partir de la table <code>d</code> du bloc 14.4, range dans <code>resultat</code> la part de femmes (<code>sexe == "F"</code>) signalées par le modèle, arrondie à trois décimales.</p></div><textarea class="code">resultat = </textarea><div class="indice" hidden>d.loc[d["sexe"] == "F", "signale"].mean(), arrondi à 3 décimales.</div></div>
+</section>
+
+<section class="ch" id="references" data-titre="Références">
+<h2>Références</h2>
+<p>James, Gareth, Daniela Witten, Trevor Hastie, Robert Tibshirani et Jonathan Taylor. 2023. <em>An Introduction to Statistical Learning, with Applications in Python</em>. Springer, statlearning.com.</p>
+<p>Pedregosa, Fabian, et al. 2011. « Scikit-learn, Machine Learning in Python ». <em>Journal of Machine Learning Research</em>, 12, 2825-2830.</p>
+<p>Documentation de scikit-learn, scikit-learn.org.</p>
+<p>Pyodide, Python dans le navigateur, pyodide.org.</p>
+</section>
+
+ </div>
+</main>
+
+<footer>Atelier Machine Learning pour les données de santé · Apak Science · Données fictives, à usage pédagogique. Python s'exécute dans la page grâce à Pyodide.</footer>
+</div>
+<a class="fleche" id="prec" href="#" aria-label="Chapitre précédent">‹</a><a class="fleche" id="suiv" href="#" aria-label="Chapitre suivant">›</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script>const SORTIES = {"m0a": "Bienvenue dans l'atelier\n5\n", "m1a": "IMC = 22.7\nFalse\n", "m1b": "scikit-learn version 1.9.1\n", "m1setup": "(2000, 8)\n", "m1c": "   age    revenu  assure  distance_km  chronique sexe    region  renonce\n0   60       NaN       0          2.0          0    F  Maritime        1\n1   18   98139.0       0          8.7          0    H   Savanes        1\n2   28   38451.0       1          7.2          0    H      Lomé        0\n3   44  224713.0       1          9.6          0    H  Centrale        0\n4   37   52982.0       0          4.7          0    H      Lomé        0\n<class 'pandas.DataFrame'>\nRangeIndex: 2000 entries, 0 to 1999\nData columns (total 8 columns):\n #   Column       Non-Null Count  Dtype  \n---  ------       --------------  -----  \n 0   age          2000 non-null   int64  \n 1   revenu       1920 non-null   float64\n 2   assure       2000 non-null   int64  \n 3   distance_km  2000 non-null   float64\n 4   chronique    2000 non-null   int64  \n 5   sexe         2000 non-null   str    \n 6   region       2000 non-null   str    \n 7   renonce      2000 non-null   int64  \ndtypes: float64(2), int64(4), str(2)\nmemory usage: 125.1 KB\n", "m1d": "          age    revenu  assure  distance_km  chronique  renonce\ncount  2000.0    1920.0  2000.0       2000.0     2000.0   2000.0\nmean     51.9  112339.3     0.3          7.1        0.2      0.4\nstd      19.4   73100.3     0.5          7.3        0.4      0.5\nmin      18.0   14070.0     0.0          0.0        0.0      0.0\n25%      35.0   63609.0     0.0          2.1        0.0      0.0\n50%      52.0   93830.5     0.0          4.6        0.0      0.0\n75%      69.0  141423.8     1.0          9.8        0.0      1.0\nmax      85.0  936248.0     1.0         62.4        1.0      1.0\nregion\nPlateaux    372\nLomé        350\nMaritime    339\nCentrale    331\nSavanes     311\nKara        297\nName: count, dtype: int64\n0.3605\n", "m1e": "1369 patients non assurés\nassure\n0    0.427\n1    0.217\nName: renonce, dtype: float64\n", "m2a": "Part de bonnes prédictions 0.672\n", "m2b": "[0.309 0.435 0.158 0.158 0.435 0.309 0.309 0.292]\nPatients au-dessus de 50 % 198\n", "m3a": "Médiane utilisée 93830.5\nValeurs manquantes après imputation 0\n", "m3b": "['region_Kara' 'region_Lomé' 'region_Maritime' 'region_Plateaux'\n 'region_Savanes']\n[[0. 0. 1. 0. 0.]\n [0. 0. 0. 0. 1.]\n [0. 1. 0. 0. 0.]]\n", "m3c": "Moyennes après [-0.  0.]\nÉcarts-types après [1. 1.]\n", "m4a": "1500 en apprentissage, 500 en test\nTaux de renoncement 0.361 et 0.36\n", "m4c": "profondeur 2 score moyen 0.659 écart-type 0.013\nprofondeur 4 score moyen 0.649 écart-type 0.017\nprofondeur 8 score moyen 0.618 écart-type 0.021\nprofondeur None score moyen 0.569 écart-type 0.025\n", "m5a": "[[286  34]\n [128  52]]\nVrais positifs 52 faux négatifs 128 faux positifs 34 vrais négatifs 286\n", "m5b": "              precision    recall  f1-score   support\n\n           0      0.691     0.894     0.779       320\n           1      0.605     0.289     0.391       180\n\n    accuracy                          0.676       500\n   macro avg      0.648     0.591     0.585       500\nweighted avg      0.660     0.676     0.639       500\n\nSensibilité 0.289 spécificité 0.894\n", "m5c": "seuil 0.5 sensibilité 0.289 patients signalés 86\nseuil 0.4 sensibilité 0.511 patients signalés 185\nseuil 0.3 sensibilité 0.811 patients signalés 360\n", "m6a": "AUC en test 0.66\n", "m6b": "Meilleur C 0.1\nAUC moyenne en validation croisée 0.683\nAUC en test 0.659\n", "m7setup": "(1500, 21)\n", "m7a": "RMSE en test 60624\nR² en apprentissage 0.529 en test 0.47\n", "m7b": "MCO RMSE 60624 R² 0.47\nRidge RMSE 60559 R² 0.471\nLasso RMSE 60389 R² 0.474\n", "m7c": "alpha retenu 1632.2\nVariables gardées 10 sur 20\nhospit_an_passe    47742.0\nchronique          23883.0\nage                16325.0\nnb_consult         15332.0\nfumeur              9406.0\nimc                 8671.0\nbruit_13             252.0\nbruit_8             -439.0\nbruit_12            -499.0\nbruit_5            -1645.0\ndtype: float64\n", "m8a": "                        coef  rapport_cotes\nqual__assure_1        -1.105          0.331\nnum__revenu           -0.287          0.751\nqual__region_Lomé     -0.280          0.756\nqual__region_Savanes  -0.105          0.901\nqual__region_Maritime -0.072          0.931\nqual__region_Plateaux -0.063          0.939\nnum__age              -0.036          0.965\nqual__sexe_H           0.092          1.097\nqual__region_Kara      0.335          1.398\nqual__chronique_1      0.445          1.560\nnum__distance_km       0.450          1.568\n", "m8b": "AUC 0.66\n[[228  92]\n [ 91  89]]\nSensibilité 0.494\n", "m9setup": "0.19866666666666666\n", "m9a": "|--- sejours_annee <= 1.50\n|   |--- age <= 39.50\n|   |   |--- comorbidites <= 1.50\n|   |   |   |--- class: 0\n|   |   |--- comorbidites >  1.50\n|   |   |   |--- class: 0\n|   |--- age >  39.50\n|   |   |--- comorbidites <= 2.50\n|   |   |   |--- class: 0\n|   |   |--- comorbidites >  2.50\n|   |   |   |--- class: 0\n|--- sejours_annee >  1.50\n|   |--- comorbidites <= 1.50\n|   |   |--- sejours_annee <= 2.50\n|   |   |   |--- class: 0\n|   |   |--- sejours_annee >  2.50\n|   |   |   |--- class: 0\n|   |--- comorbidites >  1.50\n|   |   |--- comorbidites <= 2.50\n|   |   |   |--- class: 0\n|   |   |--- comorbidites >  2.50\n|   |   |   |--- class: 1\n\nAUC en test 0.644\n", "m9c": "poids None sensibilité 0.045 patients signalés 23 sur 900\npoids balanced sensibilité 0.726 patients signalés 493 sur 900\n", "m10setup": "0.0544\n", "m10a": "Logit AUC en test 0.856\nArbre AUC en test 0.723\nForêt AUC en test 0.842\n", "m10b": "Meilleurs réglages {'max_features': 'sqrt', 'min_samples_leaf': 10}\nAUC en test 0.847\n", "m10c": "glycemie_capillaire    0.1370\nimc                    0.0984\nage                    0.0305\ntension_sys            0.0135\nantecedent_familial    0.0097\nactivite_physique      0.0045\ntour_taille            0.0026\ndtype: float64\n", "m11setup": "0.10275\n", "m11a": "Logit AUC 0.778 précision moyenne 0.399\nForêt AUC 0.765 précision moyenne 0.401\nBoosting AUC 0.732 précision moyenne 0.38\n", "m11b": "Nombre d'itérations retenues 42\nAUC en test 0.739\n", "m11c": "Logit part de gros consommateurs dans le décile supérieur 0.408 contre 0.102 en moyenne\nForêt part de gros consommateurs dans le décile supérieur 0.408 contre 0.102 en moyenne\nBoosting part de gros consommateurs dans le décile supérieur 0.383 contre 0.102 en moyenne\n", "m12setup": "0.6886666666666666\n", "m12a": "Sans standardisation, AUC 0.754\nAvec standardisation, AUC 0.801\n", "m12c": "SVM AUC 0.817\nk voisins AUC 0.801\nLogit AUC 0.835\n", "m13setup": "       generaliste  specialiste  urgences  pharmacie  hospitalisations\ncount       1200.0       1200.0    1200.0     1200.0            1200.0\nmean           4.1          1.3       0.8        8.3               0.2\nstd            3.0          1.5       1.0        8.2               0.2\nmin            0.0          0.0       0.0        0.0               0.0\n25%            1.9          0.3       0.1        3.0               0.1\n50%            3.0          0.6       0.3        4.6               0.2\n75%            5.7          2.1       1.0       11.9               0.3\nmax           16.4          8.7       5.2       49.2               1.7\n", "m13a": "groupe\n0    583\n1    105\n2    322\n3    190\nName: count, dtype: int64\n        generaliste  specialiste  urgences  pharmacie  hospitalisations\ngroupe                                                                 \n0               2.1          0.4       0.3        3.3               0.2\n1               9.4          4.2       1.3       26.8               0.7\n2               6.3          2.6       0.4       13.0               0.2\n3               3.2          0.5       2.8        5.2               0.3\n", "m13b": "k = 2 inertie 3695 silhouette 0.426\nk = 3 inertie 2766 silhouette 0.422\nk = 4 inertie 1946 silhouette 0.458\nk = 5 inertie 1776 silhouette 0.44\nk = 6 inertie 1628 silhouette 0.338\nk = 7 inertie 1500 silhouette 0.321\n", "m14a": "     modèle  AUC validation croisée  AUC test\n0     Logit                   0.681     0.660\n1     Arbre                   0.652     0.614\n2     Forêt                   0.664     0.642\n3  Boosting                   0.632     0.612\n", "m14c": "          effectif  taux_renoncement  sensibilite  part_signalee\nregion                                                          \nCentrale      74.0             0.351        0.385          0.338\nKara          72.0             0.361        0.769          0.569\nLomé          82.0             0.366        0.300          0.244\nMaritime      87.0             0.276        0.500          0.379\nPlateaux     103.0             0.379        0.538          0.350\nSavanes       82.0             0.427        0.486          0.317\n"};</script>
+<script>
+// Atelier ML : navigation, éditeurs, moteur Python (Pyodide), exercices, tuteur IA
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('atelierML:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('atelierML:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- Annexe des solutions, construite à partir des exercices ----------
+const annexe = document.createElement('section');
+annexe.className = 'ch'; annexe.id = 'solutions'; annexe.dataset.titre = 'Solutions';
+let annexeHtml = '<div class="num">Annexe</div><h2>Solutions des exercices</h2><p class="but">À consulter après avoir vraiment cherché. Une erreur suivie d\'une correction s\'oublie moins qu\'une solution lue tout de suite.</p>';
+$$('.ch').forEach(ch => {
+  const ex = ch.querySelectorAll('.ex');
+  if (!ex.length) return;
+  annexeHtml += '<h3>' + esc(ch.dataset.titre) + '</h3>';
+  ex.forEach(e => {
+    annexeHtml += '<div class="bloc"><div class="tete">' + esc(e.querySelector('h4').textContent) + '</div><textarea class="code lecture">' + esc(e.dataset.sol) + '</textarea></div>';
+    if (e.dataset.x) annexeHtml += '<p style="color:var(--muted);margin-top:-6px">' + esc(e.dataset.x) + '</p>';
+  });
+});
+annexe.innerHTML = annexeHtml;
+$('#chapitres').insertBefore(annexe, document.getElementById('references'));
+
+// ---------- Navigation, façon livre en ligne ----------
+const chapitres = $$('.ch');
+const fait = new Set(store.get('fait', []));
+// Numérotation des chapitres (1 à 12) et de leurs sections (1.1, 1.2...)
+chapitres.forEach(c => {
+  const m = /^ch(\d+)$/.exec(c.id) || (c.id === 'solutions' ? [null, '15'] : null);
+  c.dataset.n = m ? m[1] : '';
+  const h2 = c.querySelector('h2');
+  c.dataset.nom = m && h2 ? h2.textContent : c.dataset.titre;
+  if (m && h2) h2.innerHTML = '<span style="margin-right:14px">' + m[1] + '</span>' + esc(h2.textContent);
+  c.querySelectorAll('h3').forEach((h, k) => {
+    h.id = c.id + '-' + (k + 1);
+    if (m) h.innerHTML = '<span style="margin-right:10px">' + m[1] + '.' + (k + 1) + '</span>' + esc(h.textContent);
+  });
+});
+const chapitreDe = id => { const el = id && document.getElementById(id); return el ? (el.classList.contains('ch') ? el : el.closest('.ch')) : null; };
+const ouverts = {};   // choix explicite de l'utilisateur, ouvert ou fermé
+function dessinerNav(actif) {
+  let html = '';
+  chapitres.forEach(c => {
+    const ex = [...c.querySelectorAll('.ex')];
+    const ok = ex.length && ex.every(e => fait.has(e.dataset.id));
+    const secs = [...c.querySelectorAll('h3')];
+    const ouvert = c.id in ouverts ? ouverts[c.id] : c === actif;
+    const fl = secs.length ? '<span class="fl" data-ch="' + c.id + '" role="button" aria-label="Afficher ou masquer les sections" aria-expanded="' + ouvert + '">' + (ouvert ? '▾' : '▸') + '</span>' : '<span class="fl"></span>';
+    if (c.id === 'ch1') html += '<li class="partie">Partie I, la méthode</li>';
+    if (c.id === 'ch7') html += '<li class="partie">Partie II, les modèles</li>';
+    if (c.id === 'solutions') html += '<li class="partie">Annexes</li>';
+    html += '<li class="chap">' + fl + '<a href="#' + c.id + '"' + (c === actif ? ' class="on" aria-current="page"' : '') + '>' + (c.dataset.n ? '<b>' + c.dataset.n + '</b>' : '') + esc(c.dataset.nom) + (ok ? '<span class="f">●</span>' : '') + '</a></li>';
+    if (ouvert) secs.forEach((h, k) => {
+      html += '<li class="sec"><a href="#' + h.id + '">' + (c.dataset.n ? '<b>' + c.dataset.n + '.' + (k + 1) + '</b>' : '') + esc(h.lastChild.textContent) + '</a></li>';
+    });
+  });
+  $('#side').innerHTML = html;
+  const total = $$('#chapitres .ex').length;
+  const n = [...fait].filter(id => document.querySelector('.ex[data-id="' + id + '"]')).length;
+  $('#progTxt').textContent = n + ' exercice' + (n > 1 ? 's' : '') + ' réussi' + (n > 1 ? 's' : '') + ' sur ' + total;
+  $('#progBar').style.width = (100 * n / total) + '%';
+}
+// Ouvrir ou fermer la liste des sections d'un chapitre
+$('#side').addEventListener('click', e => {
+  const f = e.target.closest('.fl[data-ch]');
+  if (!f) return;
+  const id = f.dataset.ch;
+  ouverts[id] = f.getAttribute('aria-expanded') !== 'true';
+  dessinerNav(courant || chapitres[0]);
+});
+function majChapitre(c) {
+  if (!c || c === courant && $('#side').innerHTML) return;
+  courant = c;
+  dessinerNav(c);
+  const k = chapitres.indexOf(c);
+  const p = chapitres[k - 1], s = chapitres[k + 1];
+  $('#prec').style.visibility = p ? 'visible' : 'hidden'; if (p) $('#prec').href = '#' + p.id;
+  $('#suiv').style.visibility = s ? 'visible' : 'hidden'; if (s) $('#suiv').href = '#' + s.id;
+  const on = $('#side a.on'); if (on) on.scrollIntoView({ block: 'nearest' });
+}
+function afficher() {
+  // Un seul chapitre au milieu, celui choisi à gauche
+  const id = location.hash.slice(1);
+  const cible = chapitreDe(id) || chapitres[0];
+  chapitres.forEach(c => c.classList.toggle('on', c === cible));
+  courant = null; majChapitre(cible);
+  cible.querySelectorAll('.CodeMirror').forEach(cm => cm.CodeMirror && cm.CodeMirror.refresh());
+  const el = document.getElementById(id);
+  if (el && !el.classList.contains('ch')) el.scrollIntoView(); else scrollTo(0, 0);
+}
+// Liens précédent / suivant en bas de chaque chapitre
+chapitres.forEach((c, i) => {
+  const d = document.createElement('div'); d.className = 'suiv';
+  const nomDe = x => (x.dataset.n ? x.dataset.n + ' ' : '') + x.dataset.nom;
+  const prec = chapitres[i - 1], suiv = chapitres[i + 1];
+  d.innerHTML = (prec ? '<button data-va="' + prec.id + '">‹ ' + esc(nomDe(prec)) + '</button>' : '<span></span>') +
+                (suiv ? '<button data-va="' + suiv.id + '">' + esc(nomDe(suiv)) + ' ›</button>' : '');
+  c.appendChild(d);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-va]');
+  if (b) location.hash = b.dataset.va;
+  if (e.target.closest('#side a') && innerWidth <= 500) document.body.classList.remove('ouvert');
+});
+addEventListener('hashchange', afficher);
+// Table des matières en tête de la préface
+
+// Sommaire masquable, taille du texte, recherche
+$('#bMenu').onclick = () => document.body.classList.toggle(innerWidth <= 500 ? 'ouvert' : 'ferme');
+let taille = store.get('taille', 17);
+const appliquerTaille = () => { document.body.style.fontSize = taille + 'px'; store.set('taille', taille); };
+$('#aMoins').onclick = () => { taille = Math.max(14, taille - 1); appliquerTaille(); };
+$('#aPlus').onclick = () => { taille = Math.min(22, taille + 1); appliquerTaille(); };
+appliquerTaille();
+$('#cherche').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  const box = $('#resultats');
+  if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+  const trouves = [];
+  chapitres.forEach(c => {
+    let sec = c;
+    c.querySelectorAll('h3, p, li, td').forEach(el => {
+      if (el.tagName === 'H3') sec = el;
+      if (trouves.length < 25 && el.textContent.toLowerCase().includes(q)) {
+        const t = el.textContent, k = t.toLowerCase().indexOf(q);
+        trouves.push('<a href="#' + (sec.id) + '">' + esc((c.dataset.n ? c.dataset.n + ' ' : '') + c.dataset.nom) + ' · ' + esc(t.slice(Math.max(0, k - 50), k + 70)) + '</a>');
+      }
+    });
+  });
+  box.hidden = false;
+  box.innerHTML = '<p><b>' + trouves.length + (trouves.length === 25 ? '+' : '') + ' résultat' + (trouves.length > 1 ? 's' : '') + '</b></p>' + trouves.join('');
+});
+$('#resultats').addEventListener('click', e => { if (e.target.closest('a')) { $('#resultats').hidden = true; $('#cherche').value = ''; } });
+
+// ---------- Éditeurs ----------
+// Si l'éditeur coloré ne se charge pas, un champ de texte simple prend le relais
+const creerEditeur = (ta, opts) => {
+  if (window.CodeMirror) return CodeMirror.fromTextArea(ta, opts);
+  ta.classList.add('simple'); ta.readOnly = !!opts.readOnly; ta.spellcheck = false;
+  ta.rows = Math.min(18, ta.value.split('\n').length + 1);
+  const ed = { getValue: () => ta.value, setValue: v => { ta.value = v; ta.dispatchEvent(new Event('input')); },
+    on: (ev, f) => ta.addEventListener('input', f), getWrapperElement: () => ta, refresh() {} };
+  return ed;
+};
+
+const blocs = [];
+$$('.bloc').forEach(bloc => {
+  const ta = bloc.querySelector('textarea.code');
+  if (!ta) return;
+  const id = bloc.dataset.id;
+  const lecture = ta.classList.contains('lecture');
+  const origine = ta.value;
+  if (id && !lecture) { const sauve = store.get('code:' + id, null); if (sauve !== null) ta.value = sauve; }
+  const cm = creerEditeur(ta, { mode: 'python', lineNumbers: true, viewportMargin: Infinity, readOnly: lecture, indentUnit: 4, lineWrapping: false });
+  const tete = bloc.querySelector('.tete');
+  const btns = document.createElement('div');
+  const ex = bloc.classList.contains('ex');
+  if (!lecture) {
+    btns.innerHTML = ex
+      ? '<button data-a="run">Exécuter</button><button class="go" data-a="verifier">Vérifier</button><button data-a="indice">Indice</button><button data-a="ia" class="ia">Aide de l\'IA</button><button data-a="solution">Solution</button><button data-a="reset">Réinitialiser</button>'
+      : '<button class="go" data-a="run">Exécuter</button><button data-a="reset">Réinitialiser</button><button data-a="copier">Copier</button>';
+  } else btns.innerHTML = '<button data-a="copier">Copier</button>';
+  if (tete) tete.appendChild(btns);
+  else { const t = document.createElement('div'); t.className = 'tete'; t.innerHTML = '<span>' + (ex ? 'Ton code' : 'Code') + '</span>'; t.appendChild(btns); bloc.insertBefore(t, cm.getWrapperElement()); }
+  if (ex) {
+    const h = bloc.querySelector('h4');
+    if (fait.has(id)) h.insertAdjacentHTML('beforeend', ' <span class="fait">Réussi</span>');
+  }
+  const sortie = document.createElement('pre'); sortie.className = 'sortie';
+  const verdict = document.createElement('div'); verdict.className = 'verdict';
+  cm.getWrapperElement().after(sortie);
+  sortie.after(verdict);
+  if (!ex && !lecture) {
+    if (bloc.dataset.plot) sortie.innerHTML = '<span class="info">Clique sur « Exécuter » pour afficher le graphique.</span>';
+    else if (SORTIES[id]) sortie.innerHTML = '<span class="info">Résultat obtenu avec le code d\'origine.</span>\n' + esc(SORTIES[id]);
+  }
+  cm.on('change', () => { if (id && !lecture) store.set('code:' + id, cm.getValue()); });
+  const b = { bloc, cm, id, origine, sortie, verdict, ex };
+  blocs.push(b);
+  btns.addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (a) action(b, a, e.target.closest('button')); });
+});
+
+// ---------- Moteur Python (Pyodide) ----------
+const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full/';
+let py = null, pret = false, verifierPy = null, executerPy = null;
+const etat = (txt, cls) => { $('#etatTxt').textContent = txt; $('#etat').className = 'etat ' + (cls || ''); };
+const AIDE_PY = `
+import sys, io, ast, base64, traceback, warnings
+warnings.filterwarnings("ignore")
+import numpy as np
+import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from sklearn.calibration import calibration_curve
+from sklearn.cluster import KMeans
+from sklearn.compose import ColumnTransformer
+from sklearn.decomposition import PCA
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.inspection import permutation_importance
+from sklearn.linear_model import LassoCV, RidgeCV
+from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import average_precision_score
+from sklearn.metrics import brier_score_loss
+from sklearn.metrics import classification_report, recall_score
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.metrics import roc_curve, roc_auc_score
+from sklearn.metrics import silhouette_score
+from sklearn.model_selection import GridSearchCV
+from sklearn.model_selection import cross_val_score
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.tree import plot_tree
+def _executer(code):
+    buf = io.StringIO(); old = sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    err = None; images = []
+    try:
+        tree = ast.parse(code); last = None
+        if tree.body and isinstance(tree.body[-1], ast.Expr):
+            last = ast.Expression(tree.body.pop().value)
+        exec(compile(tree, "<bloc>", "exec"), globals())
+        if last is not None:
+            v = eval(compile(last, "<bloc>", "eval"), globals())
+            if isinstance(v, np.generic): v = v.item()
+            if v is not None: print(v.to_string() if hasattr(v, "to_string") else repr(v))
+    except Exception as e:
+        err = "".join(traceback.format_exception_only(type(e), e))
+    finally:
+        sys.stdout, sys.stderr = old
+    for num in plt.get_fignums():
+        f = plt.figure(num); b = io.BytesIO()
+        f.savefig(b, format="png", dpi=96, bbox_inches="tight")
+        images.append(base64.b64encode(b.getvalue()).decode())
+    plt.close("all")
+    return {"out": buf.getvalue(), "err": err, "images": images}
+def _verifier(sol):
+    if "resultat" not in globals(): return "absent"
+    a = globals()["resultat"]
+    ns = dict(globals()); exec(sol, ns); b = ns.get("resultat")
+    def num(x): return isinstance(x, (int, float, np.integer, np.floating)) and not isinstance(x, bool)
+    if num(a) and num(b):
+        a, b = float(a), float(b)
+        if abs(a - b) <= 1e-9 + 1e-6 * abs(b): return "ok"
+        if abs(a - b) <= max(0.005 * abs(b), 0.0015): return "arrondi"
+        return "valeurs"
+    if isinstance(a, str) or isinstance(b, str):
+        if a == b: return "ok"
+        return "valeurs" if isinstance(a, str) and isinstance(b, str) else "type|" + type(a).__name__ + "|" + type(b).__name__
+    try:
+        A, B = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+        if A.shape != B.shape: return "longueur|" + str(A.size) + "|" + str(B.size)
+        if np.allclose(A, B): return "ok"
+        if np.allclose(np.sort(A, axis=None), np.sort(B, axis=None)): return "ordre"
+        return "valeurs"
+    except Exception:
+        try:
+            return "ok" if a == b else "valeurs"
+        except Exception:
+            return "type|" + type(a).__name__ + "|" + type(b).__name__
+`;
+async function demarrer() {
+  try {
+    await new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = PYODIDE + 'pyodide.js'; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+    py = await loadPyodide({ indexURL: PYODIDE });
+    etat('Chargement de scikit-learn…');
+    await py.loadPackage(['numpy', 'pandas', 'scikit-learn', 'matplotlib']);
+    await py.runPythonAsync(AIDE_PY);
+    executerPy = py.globals.get('_executer'); verifierPy = py.globals.get('_verifier');
+    etat('Préparation des données…');
+    for (const b of blocs.filter(x => x.bloc.dataset.init !== undefined)) { const r = executerPy(b.origine); r.destroy(); }
+    pret = true;
+    etat('Python est prêt', 'pret');
+  } catch (err) {
+    console.log('pyodide', err);
+    etat('Python indisponible', 'ko');
+  }
+}
+const minuteur = setTimeout(() => { if (!pret) etat('Chargement plus long que prévu…'); }, 60000);
+
+// Avant le premier bloc lancé dans un chapitre, exécute en coulisse les exemples qui le précèdent
+const executes = new Set();                       // identifiants des blocs déjà exécutés
+const chDe = x => x.bloc.closest('.ch');
+const exemple = x => !x.ex && x.bloc.dataset.init === undefined && !x.bloc.querySelector('textarea.lecture');
+async function preparer(b) {
+  const ch = chDe(b); const liste = [];
+  (ch.dataset.dep || '').split(' ').filter(Boolean).forEach(d => blocs.forEach(x => { if (chDe(x) && chDe(x).id === d && exemple(x) && !executes.has(x.id)) liste.push(x); }));
+  for (const x of blocs) { if (x === b) break; if (chDe(x) === ch && exemple(x) && !executes.has(x.id)) liste.push(x); }
+  if (!liste.length) return;
+  b.sortie.innerHTML = '<span class="info">Exécution des ' + liste.length + ' exemples précédents dont ce bloc a besoin…</span>';
+  await new Promise(r => setTimeout(r, 30));
+  for (const x of liste) { const r = executerPy(x.origine); r.destroy(); executes.add(x.id); }
+}
+
+async function executer(code, sortie) {
+  sortie.innerHTML = '<span class="info">Exécution…</span>';
+  await new Promise(r => setTimeout(r, 30));
+  const res = executerPy(code);
+  const r = res.toJs({ dict_converter: Object.fromEntries }); res.destroy();
+  let html = esc(r.out || '');
+  if (r.err) html += (html ? '\n' : '') + '<span class="err">Erreur. ' + esc(r.err.trim()) + '</span>';
+  sortie.innerHTML = html;
+  (r.images || []).forEach(b64 => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; im.alt = 'Graphique produit par le code'; im.style.cssText = 'display:block;margin:6px 0;background:#fff;border-radius:4px'; sortie.appendChild(im); });
+  if (!html && !(r.images || []).length) sortie.innerHTML = '<span class="info">Code exécuté, sans affichage. Écris le nom d\'un objet en dernière ligne pour voir son contenu.</span>';
+  if (r.err) { sortie.dataset.err = r.err; ajouterBoutonErreur(sortie); } else delete sortie.dataset.err;
+  return !r.err;
+}
+
+// ---------- Tuteur IA (seulement quand la page est ouverte dans Claude) ----------
+let ia = null;
+const CONSIGNE = "Tu es le tuteur d'un atelier en ligne de machine learning appliqué aux données de santé, en Python avec scikit-learn, écrit par Amèvi Patrice Alowou pour Apak Science. Tu réponds en français, en tutoyant l'apprenant, en 120 mots au plus, en texte simple sans titres ni markdown. Tu aides à comprendre, tu ne donnes jamais la solution complète d'un exercice. Les données de l'atelier sont fictives.";
+function chapitreTitre(el) { const c = el.closest('.ch'); if (!c) return ''; const h = c.querySelector('h2'); return h ? h.textContent.trim() : (c.dataset.titre || ''); }
+async function demanderIA(prompt, cible) {
+  cible.className = 'verdict iarep'; cible.textContent = 'Le tuteur réfléchit…';
+  try {
+    const r = await ia(CONSIGNE + "\n\n" + prompt, { modelTier: 'default', onText: ({ text }) => { cible.textContent = text; } });
+    cible.textContent = r.text;
+  } catch (e) {
+    if (e && e.code === 'not_granted') { cible.textContent = 'Le tuteur IA n\'est pas autorisé pour cette page.'; document.body.classList.remove('ia-on'); }
+    else if (e && e.code === 'rate_limited') cible.textContent = 'Trop de demandes pour le moment. Réessaie dans quelques minutes.';
+    else cible.textContent = 'Le tuteur IA n\'a pas pu répondre. Réessaie plus tard.';
+  }
+}
+function ajouterBoutonErreur(sortie) {
+  if (!ia) return;
+  const btn = document.createElement('button'); btn.className = 'ia'; btn.textContent = 'Expliquer l\'erreur'; btn.style.cssText = 'margin-top:8px;padding:4px 10px;border-radius:4px;cursor:pointer';
+  const zone = document.createElement('div');
+  btn.onclick = () => {
+    const bloc = sortie.closest('.bloc'); const b = blocs.find(x => x.bloc === bloc);
+    demanderIA("Chapitre : " + chapitreTitre(bloc) + "\nCode de l'apprenant :\n" + b.cm.getValue() + "\n\nMessage d'erreur de Python :\n" + sortie.dataset.err +
+      "\n\nExplique simplement ce que signifie cette erreur et où chercher, sans réécrire tout le code.", zone);
+  };
+  sortie.appendChild(document.createElement('br')); sortie.appendChild(btn); sortie.appendChild(zone);
+}
+(async () => {
+  try { ia = window.claude && window.claude.use ? await window.claude.use('sample') : null; } catch (e) { ia = null; }
+  if (ia) document.body.classList.add('ia-on');
+})();
+$('#bTuteur').onclick = () => { $('#panneauIA').hidden = !$('#panneauIA').hidden; if (!$('#panneauIA').hidden) $('#questionIA').focus(); };
+$('#fermerIA').onclick = () => { $('#panneauIA').hidden = true; };
+$('#envoyerIA').onclick = () => {
+  const q = $('#questionIA').value.trim(); if (!q || !ia) return;
+  const c = courant || chapitres[0];
+  demanderIA("L'apprenant lit le chapitre « " + chapitreTitre(c.firstElementChild || c) + " ».\nDébut du chapitre : " + c.textContent.replace(/\s+/g, ' ').slice(0, 1200) + "\n\nSa question : " + q, $('#reponseIA'));
+};
+
+async function action(b, a, btn) {
+  if (a === 'reset') { b.cm.setValue(b.origine); b.verdict.textContent = ''; b.verdict.className = 'verdict'; return; }
+  if (a === 'copier') { try { await navigator.clipboard.writeText(b.cm.getValue()); btn.textContent = 'Copié'; setTimeout(() => btn.textContent = 'Copier', 1500); } catch (e) {} return; }
+  if (a === 'indice') { b.verdict.className = 'verdict'; b.verdict.textContent = 'Indice. ' + b.bloc.querySelector('.indice').textContent; return; }
+  if (a === 'solution') {
+    b.verdict.className = 'verdict';
+    b.verdict.innerHTML = 'Une solution possible<pre class="sortie" style="display:block;border:1px solid var(--line);border-radius:4px;margin-top:6px">' + esc(b.bloc.dataset.sol) + '</pre>' + (b.bloc.dataset.x ? '<p class="expl2">' + esc(b.bloc.dataset.x) + '</p>' : '') + '<button data-a="inserer">Copier dans l\'éditeur</button>';
+    b.verdict.querySelector('button').onclick = () => b.cm.setValue(b.bloc.dataset.sol);
+    return;
+  }
+  if (a === 'ia') {
+    if (!ia) return;
+    const e = b.bloc;
+    demanderIA("Chapitre : " + chapitreTitre(e) + "\nÉnoncé de l'exercice : " + (e.querySelector('.enonce') || e).textContent.replace(/\s+/g, ' ').trim().slice(0, 800) +
+      "\nTentative de l'apprenant :\n" + b.cm.getValue() + "\nDernier résultat affiché :\n" + (b.sortie.textContent || '(rien)').slice(0, 1500) +
+      "\nSolution de référence, à ne jamais montrer ni citer :\n" + e.dataset.sol +
+      "\n\nDonne un indice adapté à sa tentative, une ou deux pistes concrètes, sans écrire la ligne de code de la réponse.", b.verdict);
+    return;
+  }
+  if (!pret) { b.sortie.innerHTML = '<span class="info">Python n\'est pas encore chargé. Patiente quelques secondes puis réessaie.</span>'; return; }
+  if (a === 'run') { await preparer(b); if (await executer(b.cm.getValue(), b.sortie)) executes.add(b.id); return; }
+  if (a === 'verifier') {
+    await preparer(b);
+    py.runPython('globals().pop("resultat", None)');
+    const ok = await executer(b.cm.getValue(), b.sortie);
+    if (!ok) { b.verdict.className = 'verdict no'; b.verdict.textContent = 'Ton code produit une erreur. Lis le message ci-dessus, il indique souvent la ligne en cause.'; return; }
+    let v;
+    try { v = verifierPy(b.bloc.dataset.sol); } catch (e) { console.log(e); v = 'valeurs'; }
+    const [code, obtenu, attendu] = v.split('|');
+    const msg = {
+      ok: 'Bravo, c\'est juste. ' + (b.bloc.dataset.x || ''),
+      absent: 'Ton code tourne, mais l\'objet resultat n\'existe pas. Termine par resultat = … pour ranger ta réponse.',
+      type: 'Pas encore. Ton resultat est de type ' + obtenu + ', la réponse attendue est de type ' + attendu + '. Vérifie la fonction utilisée en dernier.',
+      longueur: 'Pas encore. Ton resultat contient ' + obtenu + ' élément(s) ou ligne(s), il en faut ' + attendu + '. Regarde tes filtres et tes conditions.',
+      ordre: 'Les bonnes valeurs sont là, mais pas dans le bon ordre. Relis l\'énoncé sur le tri.',
+      arrondi: 'Tu y es presque. La valeur est proche mais pas identique. Vérifie l\'arrondi ou les valeurs manquantes.',
+      valeurs: 'Pas encore. La forme est bonne, mais les valeurs diffèrent. Relis l\'énoncé ou demande un indice.'
+    }[code] || 'Pas encore.';
+    b.verdict.className = 'verdict ' + (code === 'ok' ? 'ok' : 'no');
+    b.verdict.textContent = msg;
+    if (code === 'ok' && !fait.has(b.id)) {
+      fait.add(b.id); store.set('fait', [...fait]);
+      b.bloc.querySelector('h4').insertAdjacentHTML('beforeend', ' <span class="fait">Réussi</span>');
+      dessinerNav(courant || chapitres[0]);
+    }
+  }
+}
+
+afficher();
+demarrer().finally(() => clearTimeout(minuteur));
+}
+// ---------- Quiz ----------
+document.addEventListener('click', e => {
+  const b = e.target.closest('.qcm .rep button');
+  if (!b) return;
+  const q = b.closest('.qcm');
+  q.querySelectorAll('.rep button').forEach(x => x.classList.remove('bon', 'mauvais'));
+  b.classList.add(b.dataset.r === q.dataset.ok ? 'bon' : 'mauvais');
+  const ex = q.querySelector('.expl');
+  ex.hidden = false;
+  ex.textContent = (b.dataset.r === q.dataset.ok ? 'Exact. ' : 'Pas tout à fait. ') + ex.dataset.t;
+});
+document.querySelectorAll('.qcm .expl').forEach(p => p.dataset.t = p.textContent);
+
+</script>
+</body>
+</html>
